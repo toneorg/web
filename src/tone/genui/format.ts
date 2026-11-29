@@ -1,4 +1,4 @@
-// Gerado de toneorg/server@d32e8f2a3aca (packages/genui-react/src/format.ts). Não edite aqui.
+// Gerado de toneorg/extension@3b39cf1f25f4 (packages/genui-react/src/format.ts). Não edite aqui.
 export const brl = (value: number | null | undefined) =>
   value === null || value === undefined
     ? "Preço não informado"
