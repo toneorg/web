@@ -24,6 +24,8 @@ const ALLOWED: RegExp[] = [
   /^situations\/[^/]+\/outcome$/,
   /^sessions$/,
   /^sessions\/[^/]+(\/(transcript|end|research-runs|review-runs|followups|decision))?$/,
+  // The turn of a session goes on without the page: whether it runs, following it again, Parar.
+  /^sessions\/[^/]+\/turn(\/(stream|stop))?$/,
   // The single chat: its sessions, one after the other, and the search of its messages (?q=).
   /^chat\/sessions$/,
   /^messages\/search$/,
