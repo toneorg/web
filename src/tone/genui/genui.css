@@ -2,7 +2,7 @@
 /* The generated components of the tone (src/components.tsx) and the pieces
    they are built from: buttons, choice pills, cards, comparison, fit drawing and
    fields. The neutral bench of the design system: every colour, radius and
-   duration is a token from @toneorg/design/tokens.css, which the surface loads.
+   duration is a token from src/design/tokens.css, which the surface loads.
    Shared with the web, so every surface draws the same thing. */
 
 /* Text helpers the components use */

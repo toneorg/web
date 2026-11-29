@@ -1,17 +1,17 @@
 @import "tailwindcss";
 /*
-  Color, type, radius and easing come from the tone design system
-  (github.com/toneorg/design): the palette, the fonts, the display-* and lead
-  text styles and the press utility. Its rules, with the contrast limits of
-  each color pair, are in node_modules/@toneorg/design/DESIGN.md. Nothing here
-  writes a color by hand: `npm run check:design` fails if it does.
+  Color, type, radius and easing come from the design that lives in this repo
+  (src/design): the palette, the fonts, the display-* and lead text styles and
+  the press utility. Its rules, with the contrast limits of each color pair,
+  are in src/design/DESIGN.md. Nothing here writes a color by hand.
 */
-@import "@toneorg/design/theme.css";
+@import "../design/theme.css";
 
 /* Tailwind reads every file in the project for class names. The docs name
    utilities in prose (`rounded-tile`, "shadow"), so they are left out. */
 @source not "../../*.md";
 @source not "../../docs";
+@source not "../design";
 
 @layer base {
   :root {

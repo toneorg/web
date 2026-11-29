@@ -8,7 +8,7 @@
 // A failure never takes the person off the list; it is logged without the
 // address.
 import { createHash } from "node:crypto";
-import { color, neutral } from "@toneorg/design";
+import { color, neutral } from "@/design";
 import { SITE_URL } from "./site";
 
 const RESEND_URL = "https://api.resend.com/emails";

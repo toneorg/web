@@ -10,12 +10,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Design system
 
-The interface follows the tone design system, installed as `@toneorg/design` (github.com/toneorg/design).
+O design mora neste repo; mude aqui. The interface follows the tone design system, kept as a local copy in `src/design/` (it is no longer a package).
 
-- Before creating or changing any interface, read `node_modules/@toneorg/design/DESIGN.md`, then the sheet of the component you are touching in `node_modules/@toneorg/design/components/`. Both are in Portuguese.
-- Color, type, radius, shadow and easing come from the package: Tailwind classes from `@toneorg/design/theme.css` (imported in `src/app/globals.css`), or `import { color } from "@toneorg/design"` where a class cannot reach (metadata, generated images). Never write a color by hand: `npm run check:design` fails, and CI runs it.
-- A literal color is allowed only where it is data (a product's color from the catalog), in a file listed under `allow` in `tone-design.json`. tone does not use skin tone to understand the person: no screen, scale or swatch of it.
-- If a token or a component is missing, change it in `toneorg/design`, release a version and bump it here (`npm install github:toneorg/design#vX.Y.Z`). Do not add a local value.
+- Before creating or changing any interface, read `src/design/DESIGN.md`, then the sheet of the component you are touching in `src/design/components/`. Both are in Portuguese.
+- Color, type, radius, shadow and easing come from `src/design/`: Tailwind classes from `src/design/theme.css` (imported in `src/app/globals.css`), or `import { color } from "@/design"` where a class cannot reach (metadata, generated images). Do not write a color by hand.
+- A literal color is allowed only where it is data (a product's color from the catalog). tone does not use skin tone to understand the person: no screen, scale or swatch of it.
+- If a token or a component is missing, change it in `src/design/` (and in `DESIGN.md` or the component sheet) in the same PR. There is no package to release or bump.
 
 ## Where this page still differs from the reference
 
