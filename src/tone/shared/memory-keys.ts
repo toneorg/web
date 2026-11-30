@@ -1,4 +1,4 @@
-// Gerado de toneorg/extension@12135bd738c4 (packages/shared/src/memory-keys.ts). Não edite aqui.
+// Gerado de toneorg/extension@3651c87ef3b0 (packages/shared/src/memory-keys.ts). Não edite aqui.
 /**
  * Canonical memory keys the server turns into search constraints. Lists are comma separated;
  * the budget is a number in BRL. Older keys ("roupa.marca_evitada") are matched by `memoryKeyKind`.
