@@ -4,7 +4,7 @@
 // third), then goes to the server as base64; the image comes back from photos/:id/image into a local
 // blob: it never gets a public address. The server finds its products when the message is sent.
 import { useCallback, useRef, useState } from "react";
-import { color } from "@toneorg/design";
+import { color } from "@/design";
 import { CameraIcon } from "@/components/icons";
 import type { PhotoSummary } from "@/tone/shared";
 import { track } from "./analytics";

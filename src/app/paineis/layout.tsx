@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "@toneorg/design/tokens.css";
+import "@/design/tokens.css";
 import "@/tone/genui/genui.css";
 import { BenchFrame } from "@/conversas/BenchFrame";
 

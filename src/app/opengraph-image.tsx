@@ -1,4 +1,4 @@
-import { neutral } from "@toneorg/design";
+import { neutral } from "@/design";
 import { ImageResponse } from "next/og";
 
 export const alt = "tone: compre sem dúvida. A tone pesquisa nas lojas e recomenda poucas opções, com o porquê.";
