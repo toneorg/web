@@ -1,4 +1,4 @@
-// Gerado de toneorg/extension@12135bd738c4 (packages/shared/src/research.ts). Não edite aqui.
+// Gerado de toneorg/extension@3651c87ef3b0 (packages/shared/src/research.ts). Não edite aqui.
 import * as z from "zod";
 import { isCheckoutUrl } from "./safety";
 

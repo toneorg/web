@@ -1,4 +1,4 @@
-// Gerado de toneorg/extension@12135bd738c4 (packages/shared/src/answer-rating.ts). Não edite aqui.
+// Gerado de toneorg/extension@3651c87ef3b0 (packages/shared/src/answer-rating.ts). Não edite aqui.
 // "Esta resposta ajudou?": under each answer, a thumb up or down. A thumb down opens
 // an optional form with ready reasons and a line of the person's own. One rating per
 // turn of the conversation (the turn is how many messages the person had sent), so it

@@ -1,4 +1,4 @@
-// Gerado de toneorg/extension@12135bd738c4 (packages/shared/src/agent.ts). Não edite aqui.
+// Gerado de toneorg/extension@3651c87ef3b0 (packages/shared/src/agent.ts). Não edite aqui.
 // The conversation protocol between the web and the server.
 //
 // The web posts a turn and reads a stream of server-sent events until `done` or
@@ -19,14 +19,23 @@ export const ToolCall = z.object({
 export type ToolCall = z.infer<typeof ToolCall>;
 
 /**
- * A product the person picked from a component to talk about next. It travels with the
- * message; it came from a component of this conversation, so it is store data, not orders.
+ * The produto em foco: a product the person picked from a component, or brought by a link de
+ * produto (`POST /api/links`), to talk about next. It travels with the message; it is store
+ * data, not orders.
  */
 export const PickedProduct = z.object({
   url: z.string().max(2000),
   title: z.string().min(1).max(300),
   price: z.number().nonnegative().nullable(),
   image: z.string().max(2000).nullable(),
+  /** Where it came from: a component of this conversation, or a link the person shared. Missing means component. */
+  origin: z.enum(["component", "link"]).optional(),
+  /** The store whose page was read (domain), for a product brought by link. */
+  store: z.string().max(80).optional(),
+  /** When the price was observed on the store's page (ISO): a preço observado, not the final price. */
+  observedAt: z.string().max(40).optional(),
+  /** The store's own description, already screened by the server (third-party text). */
+  description: z.string().max(600).optional(),
 });
 export type PickedProduct = z.infer<typeof PickedProduct>;
 
