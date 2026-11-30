@@ -1,4 +1,4 @@
-// Gerado de toneorg/extension@3b39cf1f25f4 (packages/shared/src/api.ts). Não edite aqui.
+// Gerado de toneorg/extension@22ae0b968724 (packages/shared/src/api.ts). Não edite aqui.
 // The REST shapes the panel and the server agree on.
 import * as z from "zod";
 import { BudgetStatement } from "./budget";

@@ -1,8 +1,9 @@
-toneorg/extension@3b39cf1f25f469912f982a787d57a70be1134599
+toneorg/extension@22ae0b968724ff8f7d1e833d519e254da27d19ea
 agent.ts
 answer-rating.ts
 api.ts
 budget.ts
+client.ts
 consent.ts
 decision.ts
 fashion.ts

@@ -1,4 +1,4 @@
-// Gerado de toneorg/extension@3b39cf1f25f4 (packages/shared/src/genui.ts). Não edite aqui.
+// Gerado de toneorg/extension@22ae0b968724 (packages/shared/src/genui.ts). Não edite aqui.
 // The components the agent draws in the panel, in OpenUI Lang (openui.com).
 // One definition, two consumers: the server turns it into the instructions the
 // model reads and checks what the model wrote; the panel gives each component

@@ -1,4 +1,4 @@
-// Gerado de toneorg/extension@3b39cf1f25f4 (packages/shared/src/decision.ts). Não edite aqui.
+// Gerado de toneorg/extension@22ae0b968724 (packages/shared/src/decision.ts). Não edite aqui.
 // T08: the state of a purchase decision, kept between turns and surfaces.
 // Criteria say who set them (the person or the agent); an agent's inference is
 // never a confirmed requirement until the person says so. Candidates are copies

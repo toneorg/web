@@ -1,4 +1,4 @@
-// Gerado de toneorg/extension@3b39cf1f25f4 (packages/shared/src/tools.ts). Não edite aqui.
+// Gerado de toneorg/extension@22ae0b968724 (packages/shared/src/tools.ts). Não edite aqui.
 // The tools the agent can call. They all run on the server: tone researches the
 // stores from there and never drives a store page; a store opens only when the
 // person clicks its link. One zod schema per tool is both the validation and the

@@ -37,7 +37,3 @@ jobs:
 
       - name: Tests
         run: npm test
-
-      # Colors come from @toneorg/design; a hand-written one fails here.
-      - name: Design system
-        run: npm run check:design

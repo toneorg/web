@@ -33,6 +33,8 @@ import {
   PanelSession,
   SessionSummary,
   TranscriptItem,
+  TurnStatus,
+  TurnStopResponse,
   Watch,
   WatchResult,
   type ClickWhere,
@@ -290,6 +292,10 @@ export const api = {
     ReviewRunState.array().parse(await (take(`sessions/${id}/review-runs`) ?? call(`sessions/${id}/review-runs`))),
   /** Motor de descoberta: the late message of a search whose slow stores finished after the answer. */
   followUps: async (id: string) => DiscoveryFollowUp.array().parse(await call(`sessions/${id}/followups`)),
+  /** Whether the server is still answering in this session (a turn goes on without the page). */
+  turnStatus: async (id: string) => TurnStatus.parse(await call(`sessions/${id}/turn`)),
+  /** Parar: only this stops a turn; closing the stream no longer does. */
+  stopTurn: async (id: string) => TurnStopResponse.parse(await send(`sessions/${id}/turn/stop`, "POST")),
   decision: async (id: string) => DecisionState.nullable().parse(await call(`sessions/${id}/decision`)),
   changeDecision: async (id: string, version: number, ops: DecisionOp[]) =>
     DecisionState.parse(await send(`sessions/${id}/decision`, "PATCH", { version, ops })),
@@ -414,8 +420,24 @@ export async function streamTurn(
     signal,
     credentials: "same-origin",
   });
+  await readTurn(response, "agent/turn", "POST", onEvent);
+}
+
+/**
+ * Follows the turn running in the session again (it goes on on the server when the page loses its
+ * stream): its events from the start, then the live ones. A 404 means no turn is there to follow.
+ */
+export async function attachTurn(sessionId: string, onEvent: (event: AgentEvent) => void, signal: AbortSignal): Promise<void> {
+  forgetCached();
+  const path = `sessions/${sessionId}/turn/stream`;
+  const response = await fetch(`/api/tone/${path}`, { signal, credentials: "same-origin", cache: "no-store" });
+  await readTurn(response, path, "GET", onEvent);
+}
+
+/** Reads a turn's server-sent events until `done` or `error`; a stream that ends before either throws. */
+async function readTurn(response: Response, path: string, method: string, onEvent: (event: AgentEvent) => void) {
   if (!response.ok || !response.body) {
-    failed("agent/turn", "POST", response.status);
+    failed(path, method, response.status);
     const body = (await response.json().catch(() => ({}))) as { error?: string };
     throw new ApiError(body.error ?? `Erro ${response.status}`, response.status);
   }

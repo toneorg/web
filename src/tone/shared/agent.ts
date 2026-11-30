@@ -1,9 +1,10 @@
-// Gerado de toneorg/extension@3b39cf1f25f4 (packages/shared/src/agent.ts). Não edite aqui.
+// Gerado de toneorg/extension@22ae0b968724 (packages/shared/src/agent.ts). Não edite aqui.
 // The conversation protocol between the web and the server.
 //
 // The web posts a turn and reads a stream of server-sent events until `done` or
 // `error`. Every tool runs on the server, so a turn is never left waiting on the
 // screen. The conversation lives on the server, so a turn only carries what is new.
+// The turn runs to its end even if the client leaves; the client can re-attach (`TurnStatus`).
 import * as z from "zod";
 import { AnswerRatingValue } from "./answer-rating";
 import { PhotoFinds } from "./photo";
@@ -83,6 +84,26 @@ export const TurnRequest = z.object({
   input: TurnInput,
 });
 export type TurnRequest = z.infer<typeof TurnRequest>;
+
+/**
+ * The turn of a session, apart from the connection that asked for it (detached turn, ADR 0003):
+ * a turn goes on when the client leaves, and only Parar stops it. `GET /api/sessions/:id/turn`.
+ * While `running`, `GET /api/sessions/:id/turn/stream` re-attaches: the same events, from the start.
+ */
+export const TurnStatus = z.discriminatedUnion("state", [
+  z.object({ state: z.literal("idle") }),
+  z.object({ state: z.literal("running"), startedAt: z.string() }),
+]);
+export type TurnStatus = z.infer<typeof TurnStatus>;
+
+/** `POST /api/sessions/:id/turn/stop` (Parar): whether a running turn was stopped. */
+export const TurnStopResponse = z.object({ stopped: z.boolean() });
+export type TurnStopResponse = z.infer<typeof TurnStopResponse>;
+
+/** The codes of a turn request the server refused: a turn already runs in that session (409). */
+export const TURN_RUNNING = "turn_running";
+export const TurnRefused = z.object({ error: z.string(), code: z.literal(TURN_RUNNING) });
+export type TurnRefused = z.infer<typeof TurnRefused>;
 
 /** A component from a conversation saved before OpenUI: the name of the old UI tool and its arguments. */
 export const UiComponent = z.object({

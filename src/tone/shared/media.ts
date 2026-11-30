@@ -1,4 +1,4 @@
-// Gerado de toneorg/extension@3b39cf1f25f4 (packages/shared/src/media.ts). Não edite aqui.
+// Gerado de toneorg/extension@22ae0b968724 (packages/shared/src/media.ts). Não edite aqui.
 // Videos of the product the person is looking at: TikToks found by the
 // product's name. Titles and authors come from third parties, so
 // the panel shows them as plain text and the model never reads them.

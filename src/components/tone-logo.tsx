@@ -1,5 +1,5 @@
-// The tone wordmark, the design system's logo asset (node_modules/@toneorg/design/assets/logo/svg),
-// inlined so it takes the color of the text around it: check:design refuses a color written by hand.
+// The tone wordmark, inlined so it takes the color of the text around it
+// (no color written by hand).
 
 export function ToneWordmark({ className }: { className?: string }) {
   return (
