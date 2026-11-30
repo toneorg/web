@@ -41,7 +41,8 @@ import {
 } from "@/tone/shared";
 import { splitAnswer } from "@/tone/shared/genui";
 import { since, track } from "./analytics";
-import { ApiError, api, peek, rateAnswer, streamTurn } from "./api";
+import { ApiError, api, attachTurn, peek, rateAnswer, streamTurn } from "./api";
+import { replaceSession, resumeTurn } from "./turn-resume";
 import { savedFrameCode } from "./frames";
 import { Program, type ProgramHost, STORE_HOSTS, storeHostsOf } from "./Program";
 import { takeChatPicked } from "./picked-handoff";
@@ -310,6 +311,18 @@ export function Conversation(props: {
     if (brought) setPicked(brought);
   }, []);
   const controller = useRef<AbortController | null>(null);
+  /** The session of the turn this page follows now, for Parar. */
+  const turnSession = useRef<string | null>(null);
+  /** Sessions whose stream broke before the end: the screen may miss their answer. */
+  const stale = useRef(new Set<string>());
+  /** `resume`, for the turn that loses its stream (declared before it). */
+  const resumeRef = useRef<(session: string, quiet: boolean) => Promise<void>>(async () => {});
+  /** A resume asking the server, so two never follow the same turn at once. */
+  const resuming = useRef(false);
+  /** The chat left the screen: nothing starts following a turn any more. */
+  const unmounted = useRef(false);
+  /** Parar on its way to the server: the next message waits for it. */
+  const stopping = useRef<Promise<unknown> | null>(null);
   // When the running turn started: Parar takes the place of Enviar under the pointer, and on 16/11/2026
   // a double click on Enviar stopped the turn 160 ms after it began (the person sent it again).
   const turnStartedAt = useRef(0);
@@ -535,10 +548,26 @@ export function Conversation(props: {
     [],
   );
 
+  /** Reads one session again from the server and puts it in place of what the screen has of it. */
+  const refreshSession = useCallback(async (session: string) => {
+    const fresh = await readSession(session, false);
+    stale.current.delete(session);
+    setItems((list) => replaceSession(list, session, fresh));
+  }, []);
+
+  /**
+   * Sends `input` as a turn of `session` and draws its events as they come. With no input, follows
+   * the turn already running there again (the page lost its stream, or opened in the middle of it).
+   */
   const runTurn = useCallback(
-    async (input: TurnInput, session: string) => {
+    async (input: TurnInput | null, session: string) => {
       const abort = new AbortController();
       controller.current = abort;
+      turnSession.current = session;
+      // The stream broke but the turn may go on on the server: picked up again after the cleanup.
+      let lost = false;
+      // The stream opened: a break after this leaves the turn going on without the page.
+      let opened = false;
       turnStartedAt.current = performance.now();
       setBusy(true);
       let assistant: string | null = null;
@@ -555,114 +584,119 @@ export function Conversation(props: {
       setItems((list) => [...list, { id: activityId, session, at: at(), kind: "activity", activity: newActivity(Date.now()) }]);
       // What the turn showed, for the analytics: counts and kinds only, never the text.
       const shown = { firstTextMs: null as number | null, components: 0, research: 0, memories: 0, errorCode: null as string | null };
-      try {
-        await streamTurn(
-          session,
-          input,
-          (event) => {
-            switch (event.type) {
-              case "status":
-                alter((activity) => applyStatus(activity, event, Date.now()));
-                break;
-              case "text": {
-                if (shown.firstTextMs === null) shown.firstTextMs = since(started);
-                if (event.delta.trim()) alter((activity) => startWriting(activity, Date.now()));
-                if (!assistant) {
-                  const id = uid();
-                  assistant = id;
-                  setItems((list) => [...list, { id, session, at: at(), kind: "assistant", text: event.delta, streaming: true, activityId }]);
-                } else {
-                  const id = assistant;
-                  setItems((list) =>
-                    list.map((item) => (item.id === id && item.kind === "assistant" ? { ...item, text: item.text + event.delta } : item)),
-                  );
-                }
-                break;
-              }
-              case "progress":
-              case "research_result":
-                if (event.type === "research_result") shown.research += 1;
-                fold(event, session, activityId);
-                break;
-              case "photo_finds":
-                setItems((list) => afterItsMessage(list, { id: uid(), session, at: at(), kind: "photo_finds", finds: event.finds }));
-                break;
-              case "memory_saved": {
-                shown.memories += 1;
-                const note = { key: event.key, value: event.value };
-                setItems((list) => {
-                  const notes = list.find((item) => item.id === notesId && item.kind === "notice");
-                  if (!notes || notes.kind !== "notice")
-                    return [...list, { id: notesId, session, at: at(), kind: "notice", text: "", memories: [note] }];
-                  if (notes.memories?.some((saved) => saved.key === note.key && saved.value === note.value)) return list;
-                  return list.map((item) =>
-                    item.id === notesId && item.kind === "notice" ? { ...item, memories: [...(item.memories ?? []), note] } : item,
-                  );
-                });
-                break;
-              }
-              case "research_context":
-                alter((activity) => {
-                  const run = activity.runs[event.runId];
-                  return run ? { ...activity, runs: { ...activity.runs, [event.runId]: { ...run, context: event.context } } } : activity;
-                });
-                break;
-              case "done": {
-                const { turn } = event;
-                const id = assistant;
-                if (turn && id)
-                  setItems((list) => list.map((item) => (item.id === id && item.kind === "assistant" ? { ...item, turn } : item)));
-                break;
-              }
-              case "error":
-                shown.errorCode = event.code ?? "error";
-                setItems((list) => [
-                  ...list,
-                  {
-                    id: uid(),
-                    session,
-                    at: at(),
-                    kind: "notice",
-                    error: true,
-                    text:
-                      event.code === "budget_exceeded"
-                        ? `${event.message} As conversas e resultados anteriores continuam aqui.`
-                        : event.message,
-                  },
-                ]);
-                break;
-              default:
-                break;
+      const onEvent = (event: AgentEvent) => {
+        opened = true;
+        switch (event.type) {
+          case "status":
+            alter((activity) => applyStatus(activity, event, Date.now()));
+            break;
+          case "text": {
+            if (shown.firstTextMs === null) shown.firstTextMs = since(started);
+            if (event.delta.trim()) alter((activity) => startWriting(activity, Date.now()));
+            if (!assistant) {
+              const id = uid();
+              assistant = id;
+              setItems((list) => [...list, { id, session, at: at(), kind: "assistant", text: event.delta, streaming: true, activityId }]);
+            } else {
+              const id = assistant;
+              setItems((list) =>
+                list.map((item) => (item.id === id && item.kind === "assistant" ? { ...item, text: item.text + event.delta } : item)),
+              );
             }
-          },
-          abort.signal,
-        );
+            break;
+          }
+          case "progress":
+          case "research_result":
+            if (event.type === "research_result") shown.research += 1;
+            fold(event, session, activityId);
+            break;
+          case "photo_finds":
+            setItems((list) => afterItsMessage(list, { id: uid(), session, at: at(), kind: "photo_finds", finds: event.finds }));
+            break;
+          case "memory_saved": {
+            shown.memories += 1;
+            const note = { key: event.key, value: event.value };
+            setItems((list) => {
+              const notes = list.find((item) => item.id === notesId && item.kind === "notice");
+              if (!notes || notes.kind !== "notice")
+                return [...list, { id: notesId, session, at: at(), kind: "notice", text: "", memories: [note] }];
+              if (notes.memories?.some((saved) => saved.key === note.key && saved.value === note.value)) return list;
+              return list.map((item) =>
+                item.id === notesId && item.kind === "notice" ? { ...item, memories: [...(item.memories ?? []), note] } : item,
+              );
+            });
+            break;
+          }
+          case "research_context":
+            alter((activity) => {
+              const run = activity.runs[event.runId];
+              return run ? { ...activity, runs: { ...activity.runs, [event.runId]: { ...run, context: event.context } } } : activity;
+            });
+            break;
+          case "done": {
+            const { turn } = event;
+            const id = assistant;
+            if (turn && id)
+              setItems((list) => list.map((item) => (item.id === id && item.kind === "assistant" ? { ...item, turn } : item)));
+            break;
+          }
+          case "error":
+            shown.errorCode = event.code ?? "error";
+            setItems((list) => [
+              ...list,
+              {
+                id: uid(),
+                session,
+                at: at(),
+                kind: "notice",
+                error: true,
+                text:
+                  event.code === "budget_exceeded"
+                    ? `${event.message} As conversas e resultados anteriores continuam aqui.`
+                    : event.message,
+              },
+            ]);
+            break;
+          default:
+            break;
+        }
+      };
+      // What kind of turn, for the analytics: following one again is "resume".
+      const kind = input?.type ?? "resume";
+      try {
+        // A message sent right after Parar waits for the server to stop the turn before (no 409).
+        if (input && stopping.current) await stopping.current;
+        if (input) await streamTurn(session, input, onEvent, abort.signal);
+        else await attachTurn(session, onEvent, abort.signal);
         const props = {
-          input: input.type,
+          input: kind,
           duration_ms: since(started),
-          first_text_ms: shown.firstTextMs,
+          // A replay draws at once what was said before: its first text says nothing.
+          first_text_ms: input ? shown.firstTextMs : null,
           research_results: shown.research,
           memories_saved: shown.memories,
         };
         if (shown.errorCode) track("conversation_turn_failed", { ...props, reason: shown.errorCode });
+        else if (!input) track("conversation_turn_resumed", props);
         else track("conversation_turn_completed", props);
       } catch (error) {
-        if (abort.signal.aborted) track("conversation_turn_stopped", { input: input.type, duration_ms: since(started) });
-        else
-          track("conversation_turn_failed", {
-            input: input.type,
-            duration_ms: since(started),
-            reason: "connection",
-            status: error instanceof ApiError ? error.status : null,
-          });
-        if (!abort.signal.aborted) {
-          if (error instanceof ApiError && error.status === 401) expired();
-          else
-            setItems((list) => [
-              ...list,
-              { id: uid(), session, at: at(), kind: "notice", error: true, text: "Perdi a conexão com a tone. O que já chegou continua aqui; tente de novo." },
-            ]);
-        }
+        const status = error instanceof ApiError ? error.status : null;
+        // The turn ended between the question and the stream: nothing failed, its answer is saved.
+        const nothingToFollow = !input && status === 404;
+        if (abort.signal.aborted) track("conversation_turn_stopped", { input: kind, duration_ms: since(started) });
+        else if (!nothingToFollow) track("conversation_turn_failed", { input: kind, duration_ms: since(started), reason: "connection", status });
+        const notice = (text: string) =>
+          setItems((list) => [...list, { id: uid(), session, at: at(), kind: "notice", error: true, text }]);
+        if (abort.signal.aborted) {
+          // Parar: nothing to say, the notice is already there.
+        } else if (status === 401) expired();
+        // The stream broke after it opened: the turn goes on on the server without it.
+        else if (opened || nothingToFollow) lost = true;
+        else if (status === 409 && error instanceof Error) {
+          // Another tab is still answering in this session: the message was not sent, it goes back to the field.
+          notice(error.message);
+          if (input?.type === "message") setDraft((draft) => draft || input.text);
+        } else notice("Perdi a conexão com a tone. O que já chegou continua aqui; tente de novo.");
       } finally {
         // The turn is over: its activity folds into one line, or leaves when it says nothing new.
         setItems((list) =>
@@ -675,14 +709,82 @@ export function Conversation(props: {
             return [item];
           }),
         );
-        if (controller.current === abort) controller.current = null;
+        if (controller.current === abort) {
+          controller.current = null;
+          turnSession.current = null;
+        }
         setBusy(false);
         setReviewsSince(Date.now());
         setFollowUpsSince(Date.now());
       }
+      // The turn goes on on the server without this stream: a new message follows it again; a turn
+      // already followed again only reads what it left.
+      if (lost) {
+        stale.current.add(session);
+        if (input) void resumeRef.current(session, false);
+        else void refreshSession(session).catch(() => undefined);
+      }
     },
-    [fold, expired],
+    [fold, expired, refreshSession],
   );
+
+  /**
+   * Picks a session's turn back up: follows it again while it runs, or reads the answer it left when
+   * the screen may have missed it. `quiet` (the tab came back) says nothing when the server is out of reach.
+   */
+  const resume = useCallback(
+    async (session: string, quiet: boolean) => {
+      // One at a time, and never over a turn this page is already following.
+      if (controller.current || resuming.current || unmounted.current) return;
+      resuming.current = true;
+      try {
+        await resumeTurn(
+          {
+            status: api.turnStatus,
+            refresh: refreshSession,
+            // A message sent while the status was asked for is already followed.
+            attach: async (id) => {
+              if (!controller.current && !unmounted.current) await runTurn(null, id);
+            },
+          },
+          session,
+          stale.current.has(session),
+        );
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 401) return expired();
+        if (quiet) return;
+        setItems((list) => [
+          ...list,
+          { id: uid(), session, at: new Date().toISOString(), kind: "notice", error: true, text: "Perdi a conexão com a tone. O que já chegou continua aqui; tente de novo." },
+        ]);
+      } finally {
+        resuming.current = false;
+      }
+    },
+    [refreshSession, runTurn, expired],
+  );
+  useEffect(() => {
+    resumeRef.current = resume;
+  }, [resume]);
+  // Coming back to the tab, or opening the chat while the tone is still answering: follow that turn.
+  useEffect(() => {
+    if (state !== "ready") return;
+    const check = () => {
+      const session = live.current?.id;
+      if (session && document.visibilityState === "visible") void resume(session, true);
+    };
+    check();
+    document.addEventListener("visibilitychange", check);
+    return () => document.removeEventListener("visibilitychange", check);
+  }, [state, resume]);
+  // Leaving the chat closes the stream it follows; the turn itself goes on on the server.
+  useEffect(() => {
+    unmounted.current = false;
+    return () => {
+      unmounted.current = true;
+      controller.current?.abort();
+    };
+  }, []);
 
   /** A line said now by the person, in `session`. */
   const said = (session: string, text: string, stores: string[] = [], replyTo?: ReplyTo, photoId?: string): Item => ({
@@ -938,7 +1040,16 @@ export function Conversation(props: {
   const stop = () => {
     // The second click of a double click on Enviar lands here: not a request to stop.
     if (performance.now() - turnStartedAt.current < STOP_GRACE_MS) return;
+    // The turn goes on on the server without this stream: only the server stops it.
+    const session = turnSession.current;
     controller.current?.abort();
+    if (session) {
+      const request = api.stopTurn(session).catch(() => undefined);
+      stopping.current = request;
+      void request.finally(() => {
+        if (stopping.current === request) stopping.current = null;
+      });
+    }
     setItems((list) => [
       ...list,
       { id: uid(), session: live.current?.id ?? "", at: new Date().toISOString(), kind: "notice", text: "Parei. O que já chegou continua aqui." },

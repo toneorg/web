@@ -37,6 +37,8 @@ export type WebEvent =
   | "conversation_turn_completed"
   | "conversation_turn_failed"
   | "conversation_turn_stopped"
+  // The page followed a turn again that went on without it (a hidden tab, a dropped connection).
+  | "conversation_turn_resumed"
   | "conversation_reply_selected"
   // The menu of a message (right click, long press): role only, never the text.
   | "message_copied"
