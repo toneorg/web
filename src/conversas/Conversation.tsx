@@ -317,6 +317,12 @@ export function Conversation(props: {
   const stale = useRef(new Set<string>());
   /** `resume`, for the turn that loses its stream (declared before it). */
   const resumeRef = useRef<(session: string, quiet: boolean) => Promise<void>>(async () => {});
+  /** A resume asking the server, so two never follow the same turn at once. */
+  const resuming = useRef(false);
+  /** The chat left the screen: nothing starts following a turn any more. */
+  const unmounted = useRef(false);
+  /** Parar on its way to the server: the next message waits for it. */
+  const stopping = useRef<Promise<unknown> | null>(null);
   // When the running turn started: Parar takes the place of Enviar under the pointer, and on 16/11/2026
   // a double click on Enviar stopped the turn 160 ms after it began (the person sent it again).
   const turnStartedAt = useRef(0);
@@ -560,6 +566,8 @@ export function Conversation(props: {
       turnSession.current = session;
       // The stream broke but the turn may go on on the server: picked up again after the cleanup.
       let lost = false;
+      // The stream opened: a break after this leaves the turn going on without the page.
+      let opened = false;
       turnStartedAt.current = performance.now();
       setBusy(true);
       let assistant: string | null = null;
@@ -577,6 +585,7 @@ export function Conversation(props: {
       // What the turn showed, for the analytics: counts and kinds only, never the text.
       const shown = { firstTextMs: null as number | null, components: 0, research: 0, memories: 0, errorCode: null as string | null };
       const onEvent = (event: AgentEvent) => {
+        opened = true;
         switch (event.type) {
           case "status":
             alter((activity) => applyStatus(activity, event, Date.now()));
@@ -655,30 +664,39 @@ export function Conversation(props: {
       // What kind of turn, for the analytics: following one again is "resume".
       const kind = input?.type ?? "resume";
       try {
+        // A message sent right after Parar waits for the server to stop the turn before (no 409).
+        if (input && stopping.current) await stopping.current;
         if (input) await streamTurn(session, input, onEvent, abort.signal);
         else await attachTurn(session, onEvent, abort.signal);
         const props = {
           input: kind,
           duration_ms: since(started),
-          first_text_ms: shown.firstTextMs,
+          // A replay draws at once what was said before: its first text says nothing.
+          first_text_ms: input ? shown.firstTextMs : null,
           research_results: shown.research,
           memories_saved: shown.memories,
         };
         if (shown.errorCode) track("conversation_turn_failed", { ...props, reason: shown.errorCode });
+        else if (!input) track("conversation_turn_resumed", props);
         else track("conversation_turn_completed", props);
       } catch (error) {
+        const status = error instanceof ApiError ? error.status : null;
+        // The turn ended between the question and the stream: nothing failed, its answer is saved.
+        const nothingToFollow = !input && status === 404;
         if (abort.signal.aborted) track("conversation_turn_stopped", { input: kind, duration_ms: since(started) });
-        else
-          track("conversation_turn_failed", {
-            input: kind,
-            duration_ms: since(started),
-            reason: "connection",
-            status: error instanceof ApiError ? error.status : null,
-          });
-        if (!abort.signal.aborted) {
-          if (error instanceof ApiError && error.status === 401) expired();
-          else lost = true;
-        }
+        else if (!nothingToFollow) track("conversation_turn_failed", { input: kind, duration_ms: since(started), reason: "connection", status });
+        const notice = (text: string) =>
+          setItems((list) => [...list, { id: uid(), session, at: at(), kind: "notice", error: true, text }]);
+        if (abort.signal.aborted) {
+          // Parar: nothing to say, the notice is already there.
+        } else if (status === 401) expired();
+        // The stream broke after it opened: the turn goes on on the server without it.
+        else if (opened || nothingToFollow) lost = true;
+        else if (status === 409 && error instanceof Error) {
+          // Another tab is still answering in this session: the message was not sent, it goes back to the field.
+          notice(error.message);
+          if (input?.type === "message") setDraft((draft) => draft || input.text);
+        } else notice("Perdi a conexão com a tone. O que já chegou continua aqui; tente de novo.");
       } finally {
         // The turn is over: its activity folds into one line, or leaves when it says nothing new.
         setItems((list) =>
@@ -699,8 +717,8 @@ export function Conversation(props: {
         setReviewsSince(Date.now());
         setFollowUpsSince(Date.now());
       }
-      // The turn goes on on the server without this stream (or another tab is running one, 409): a
-      // new message follows it again; a turn already followed again only reads what it left.
+      // The turn goes on on the server without this stream: a new message follows it again; a turn
+      // already followed again only reads what it left.
       if (lost) {
         stale.current.add(session);
         if (input) void resumeRef.current(session, false);
@@ -716,14 +734,22 @@ export function Conversation(props: {
    */
   const resume = useCallback(
     async (session: string, quiet: boolean) => {
-      if (controller.current) return;
+      // One at a time, and never over a turn this page is already following.
+      if (controller.current || resuming.current || unmounted.current) return;
+      resuming.current = true;
       try {
-        const outcome = await resumeTurn(
-          { status: api.turnStatus, refresh: refreshSession, attach: (id) => runTurn(null, id) },
+        await resumeTurn(
+          {
+            status: api.turnStatus,
+            refresh: refreshSession,
+            // A message sent while the status was asked for is already followed.
+            attach: async (id) => {
+              if (!controller.current && !unmounted.current) await runTurn(null, id);
+            },
+          },
           session,
           stale.current.has(session),
         );
-        if (outcome === "attached") track("conversation_turn_resumed", {});
       } catch (error) {
         if (error instanceof ApiError && error.status === 401) return expired();
         if (quiet) return;
@@ -731,6 +757,8 @@ export function Conversation(props: {
           ...list,
           { id: uid(), session, at: new Date().toISOString(), kind: "notice", error: true, text: "Perdi a conexão com a tone. O que já chegou continua aqui; tente de novo." },
         ]);
+      } finally {
+        resuming.current = false;
       }
     },
     [refreshSession, runTurn, expired],
@@ -749,6 +777,14 @@ export function Conversation(props: {
     document.addEventListener("visibilitychange", check);
     return () => document.removeEventListener("visibilitychange", check);
   }, [state, resume]);
+  // Leaving the chat closes the stream it follows; the turn itself goes on on the server.
+  useEffect(() => {
+    unmounted.current = false;
+    return () => {
+      unmounted.current = true;
+      controller.current?.abort();
+    };
+  }, []);
 
   /** A line said now by the person, in `session`. */
   const said = (session: string, text: string, stores: string[] = [], replyTo?: ReplyTo, photoId?: string): Item => ({
@@ -1007,7 +1043,13 @@ export function Conversation(props: {
     // The turn goes on on the server without this stream: only the server stops it.
     const session = turnSession.current;
     controller.current?.abort();
-    if (session) void api.stopTurn(session).catch(() => undefined);
+    if (session) {
+      const request = api.stopTurn(session).catch(() => undefined);
+      stopping.current = request;
+      void request.finally(() => {
+        if (stopping.current === request) stopping.current = null;
+      });
+    }
     setItems((list) => [
       ...list,
       { id: uid(), session: live.current?.id ?? "", at: new Date().toISOString(), kind: "notice", text: "Parei. O que já chegou continua aqui." },
