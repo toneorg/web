@@ -1,4 +1,4 @@
-// Gerado de toneorg/extension@22ae0b968724 (packages/genui-react/src/components.tsx). Não edite aqui.
+// Gerado de toneorg/extension@12135bd738c4 (packages/genui-react/src/components.tsx). Não edite aqui.
 // The drawings of the components in packages/shared/src/genui.ts, on the
 // neutral bench of the design system: ink and graphite on surface and sunken,
 // no colour that does not inform. Charts are drawn with the same tokens.
@@ -54,8 +54,10 @@ function useCanAnswer() {
 
 function Thumb(props: { src?: string | null; size?: "sm" }) {
   const { storeHosts } = useHost();
-  const [broken, setBroken] = useState(false);
-  const src = broken ? null : safeImage(props.src, storeHosts);
+  // The address that failed, not a flag: a new address gets its own try.
+  const [failed, setFailed] = useState<string | null>(null);
+  const safe = safeImage(props.src, storeHosts);
+  const src = safe && safe !== failed ? safe : null;
   const className = props.size === "sm" ? "thumb sm" : "thumb";
   // A photo that fails to load leaves the empty frame, not the browser's broken-image icon.
   return src ? (
@@ -65,7 +67,7 @@ function Thumb(props: { src?: string | null; size?: "sm" }) {
       alt=""
       loading="lazy"
       referrerPolicy="no-referrer"
-      onError={() => setBroken(true)}
+      onError={() => setFailed(safe)}
     />
   ) : (
     <div className={className} aria-hidden="true" />
@@ -1043,7 +1045,8 @@ function CompareValue(props: { row: CompareRowData; index: number }) {
   const best = num(row.best) === index;
   return (
     <>
-      {strings(row.values)[index] ?? "—"}
+      {/* By index in the model's list: a value that is not text leaves its own cell empty, not the next ones. */}
+      {(Array.isArray(row.values) && typeof row.values[index] === "string" ? row.values[index] : null) ?? "—"}
       {best ? <span className="visually-hidden"> (destaque nesta linha)</span> : null}
     </>
   );
@@ -1380,6 +1383,8 @@ const PriceComparison: ComponentRenderer<{ product: string; offers: unknown }> =
     seller?: string | null;
     delivery?: string | null;
   }>(props.offers)
+    // An offer without a price would total 0 and pass as the cheapest: it stays out of the ranking.
+    .filter((offer) => num(offer.price) !== null)
     .map((offer) => ({ ...offer, total: (num(offer.price) ?? 0) + (num(offer.shipping) ?? 0) }))
     .sort((a, b) => a.total - b.total);
   const cheapest = offers[0]?.total ?? 0;

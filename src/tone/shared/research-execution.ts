@@ -1,4 +1,4 @@
-// Gerado de toneorg/extension@22ae0b968724 (packages/shared/src/research-execution.ts). Não edite aqui.
+// Gerado de toneorg/extension@12135bd738c4 (packages/shared/src/research-execution.ts). Não edite aqui.
 import * as z from "zod";
 import { AUDIENCES } from "./fashion";
 import { evaluateRequirements, ResearchIntent, ResearchResult } from "./research";

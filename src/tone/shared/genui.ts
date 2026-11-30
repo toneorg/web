@@ -1,4 +1,4 @@
-// Gerado de toneorg/extension@22ae0b968724 (packages/shared/src/genui.ts). Não edite aqui.
+// Gerado de toneorg/extension@12135bd738c4 (packages/shared/src/genui.ts). Não edite aqui.
 // The components the agent draws in the panel, in OpenUI Lang (openui.com).
 // One definition, two consumers: the server turns it into the instructions the
 // model reads and checks what the model wrote; the panel gives each component
@@ -533,16 +533,6 @@ const RULES = [
   'Se o seu texto anuncia um componente ("responda:", "veja:", "aqui estão"), o bloco vem na mesma resposta, logo depois.',
 ];
 
-/** The part of the system prompt that teaches the components. Stable, so it stays in the cached prefix. */
-export function genuiInstructions(): string {
-  return genuiSpec.prompt({
-    preamble:
-      "Você desenha componentes no painel escrevendo OpenUI Lang. Use um componente sempre que ele mostrar melhor do que o texto: opções de produto, comparação de produtos ou de opções (linhas, versões, tipos), veredito, preço, aviso importante, pergunta com toque. Três ou mais opções descritas em parágrafos são sempre uma tabela que faltou.",
-    additionalRules: RULES,
-    examples: EXAMPLES,
-  });
-}
-
 /** A piece of an answer: plain text, or an OpenUI Lang program to draw. */
 export type AnswerPart = { kind: "text"; text: string } | { kind: "ui"; code: string; complete: boolean };
 
@@ -581,6 +571,8 @@ export interface CheckedProgram {
   emptyLists: string[];
   /** Questions it asks, with where each answer is kept. */
   questions: { question: string; memoryKey: string }[];
+  /** Blocks the client does not draw (it declared the ones it does); empty for the whole library. */
+  unsupported: string[];
   errors: string[];
 }
 
@@ -656,5 +648,96 @@ export function checkProgram(code: string): CheckedProgram {
     ...result.meta.unresolved.map((name) => `referência sem definição: ${name}`),
   ];
   for (const name of emptyLists) errors.push(`${name} sem nenhum produto definido`);
-  return { ok: result.root !== null && errors.length === 0, components, products, questions, emptyLists, errors };
+  return {
+    ok: result.root !== null && errors.length === 0,
+    components,
+    products,
+    questions,
+    emptyLists,
+    unsupported: [],
+    errors,
+  };
+}
+
+/** The components one client draws: every part, and the blocks it declared. */
+export interface GenuiLibrary {
+  /** The blocks the agent may place, in library order. */
+  blocks: string[];
+  /** The part of the system prompt that teaches these components. */
+  instructions: string;
+  /** Checks a finished program; a block outside this library is an error, like an invented one. */
+  check(code: string): CheckedProgram;
+}
+
+const BLOCK_NAMES = new Set(GENUI_BLOCKS);
+
+const instructionsOf = (library: typeof genuiSpec, examples: string[], rules: string[]) =>
+  library.prompt({
+    preamble:
+      "Você desenha componentes no painel escrevendo OpenUI Lang. Use um componente sempre que ele mostrar melhor do que o texto: opções de produto, comparação de produtos ou de opções (linhas, versões, tipos), veredito, preço, aviso importante, pergunta com toque. Três ou mais opções descritas em parágrafos são sempre uma tabela que faltou.",
+    additionalRules: rules,
+    examples,
+  });
+
+/** The part of the system prompt that teaches the components. Stable, so it stays in the cached prefix. */
+export function genuiInstructions(): string {
+  return instructionsOf(genuiSpec, EXAMPLES, RULES);
+}
+
+const FULL_LIBRARY: GenuiLibrary = {
+  blocks: GENUI_BLOCKS,
+  instructions: genuiInstructions(),
+  check: checkProgram,
+};
+
+/** The blocks each example places, read with the parser. */
+const EXAMPLE_BLOCKS = EXAMPLES.map((example) =>
+  checkProgram(example).components.filter((name) => BLOCK_NAMES.has(name)),
+);
+
+/** A few distinct lists in practice (one per app build); the cap only bounds what headers can make. */
+const MAX_LIBRARIES = 32;
+const libraries = new Map<string, GenuiLibrary>();
+
+/**
+ * The library for a client that declared the blocks it draws (`X-Tone-GenUI`): every part, only those
+ * blocks, the groups and examples that still apply. Unknown names are ignored; null is the whole library.
+ */
+export function genuiLibrary(allowed: Iterable<string> | null): GenuiLibrary {
+  if (allowed === null) return FULL_LIBRARY;
+  const declared = new Set(allowed);
+  const blocks = GENUI_BLOCKS.filter((name) => declared.has(name));
+  if (blocks.length === GENUI_BLOCKS.length) return FULL_LIBRARY;
+  const key = blocks.join(",");
+  const cached = libraries.get(key);
+  if (cached) return cached;
+  const kept = new Set(blocks);
+  // Removing a block also takes it out of View's union and of its group; a group left empty goes away.
+  const spec = genuiSpec.extend({ components: { remove: GENUI_BLOCKS.filter((name) => !kept.has(name)) } });
+  const examples = EXAMPLES.filter((_, index) => EXAMPLE_BLOCKS[index]?.every((name) => kept.has(name)));
+  const rule = blocks.length
+    ? `Desenhe só estes componentes: ${blocks.join(", ")}. Quando uma orientação destas instruções citar outro, use o mais próximo desta lista ou responda em texto.`
+    : "Nenhum componente pode ser desenhado aqui: responda só em texto.";
+  const library: GenuiLibrary = {
+    blocks,
+    instructions: instructionsOf(spec, examples, [...RULES, rule]),
+    check(code) {
+      const checked = checkProgram(code);
+      const unsupported = [...new Set(checked.components.filter((name) => BLOCK_NAMES.has(name) && !kept.has(name)))];
+      if (!unsupported.length) return checked;
+      return {
+        ...checked,
+        ok: false,
+        unsupported,
+        // First, so a caller that keeps only the first errors still says why.
+        errors: [
+          ...unsupported.map((name) => `${name} não é desenhado neste aparelho; use só os componentes das instruções`),
+          ...checked.errors,
+        ],
+      };
+    },
+  };
+  if (libraries.size >= MAX_LIBRARIES) libraries.delete(libraries.keys().next().value as string);
+  libraries.set(key, library);
+  return library;
 }
