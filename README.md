@@ -57,3 +57,15 @@ Vercel works out of the box. Set `TONE_API_URL` (production: `https://tone-serve
 
 - The footer says "Feita em São Paulo, 2026."
 - The privacy note has not been reviewed by a lawyer. It names PostHog and the session replay; keep it in step with `instrumentation-client.ts`.
+
+## Links do app mobile
+
+`/app/convite/<código>` e `/app/redefinir/<token>` abrem o app quando associado;
+no navegador voltam ao fluxo de entrada em `/conversas`. As respostas de fallback
+não são armazenadas em cache e não enviam o endereço como referrer.
+
+Os arquivos JSON em `/.well-known/apple-app-site-association` e
+`/.well-known/assetlinks.json` usam `TONE_IOS_APP_ID` e `TONE_ANDROID_SHA256`
+(veja `.env.example`). Sem credenciais válidas, publicam listas vazias. Após
+cadastrar Apple/Google e assinar o binário, preencha os valores no ambiente da web
+para ativar a associação. Não use identificadores ou fingerprints provisórios.
