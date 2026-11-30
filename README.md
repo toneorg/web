@@ -66,6 +66,9 @@ não são armazenadas em cache e não enviam o endereço como referrer.
 
 Os arquivos JSON em `/.well-known/apple-app-site-association` e
 `/.well-known/assetlinks.json` usam `TONE_IOS_APP_ID` e `TONE_ANDROID_SHA256`
-(veja `.env.example`). Sem credenciais válidas, publicam listas vazias. Após
-cadastrar Apple/Google e assinar o binário, preencha os valores no ambiente da web
-para ativar a associação. Não use identificadores ou fingerprints provisórios.
+(veja `.env.example`). Android já usa como padrão o certificado público real do
+keystore EAS de `@toneorg/tone`, para os APKs de distribuição direta. Ao usar Play
+App Signing, configure `TONE_ANDROID_SHA256` com os certificados que assinam os
+apps instalados (inclua o do EAS se os APKs diretos também precisarem abrir links).
+O valor vazio desativa a associação Android. iOS continua sem associação até
+configurar o App ID real após o cadastro Apple. Não use identificadores provisórios.

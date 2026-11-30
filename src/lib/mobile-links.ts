@@ -4,7 +4,11 @@ export function appleAssociation(appId = process.env.TONE_IOS_APP_ID) {
   return { applinks: { apps: [], details: valid ? [{ appID: appId, paths: ["/app/convite/*", "/app/redefinir/*"] }] : [] } };
 }
 
-export function androidAssociation(fingerprints = process.env.TONE_ANDROID_SHA256) {
+// Public certificate of the @toneorg/tone EAS keystore, verified with `eas credentials`.
+// Play App Signing may use another certificate; the environment can supply both.
+const EAS_ANDROID_CERT_SHA256 = "8E:4E:72:41:11:2A:C8:7F:3A:54:72:C8:8C:67:05:29:11:B0:19:A5:C9:43:CB:7B:15:79:AC:14:BB:0E:7F:77";
+
+export function androidAssociation(fingerprints = process.env.TONE_ANDROID_SHA256 ?? EAS_ANDROID_CERT_SHA256) {
   const values = (fingerprints ?? "").split(",").map((value) => value.trim()).filter(Boolean);
   if (!values.length || values.some((value) => !/^(?:[A-Fa-f0-9]{2}:){31}[A-Fa-f0-9]{2}$/.test(value))) return [];
   return [{ relation: ["delegate_permission/common.handle_all_urls"], target: {
