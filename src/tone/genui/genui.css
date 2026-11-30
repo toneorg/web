@@ -1,8 +1,8 @@
-/* Gerado de toneorg/server@5bc37447be29 (packages/genui-react/src/genui.css). Não edite aqui. */
+/* Gerado de toneorg/extension@22ae0b968724 (packages/genui-react/src/genui.css). Não edite aqui. */
 /* The generated components of the tone (src/components.tsx) and the pieces
    they are built from: buttons, choice pills, cards, comparison, fit drawing and
    fields. The neutral bench of the design system: every colour, radius and
-   duration is a token from src/design/tokens.css, which the surface loads.
+   duration is a token from apps/server/src/design/tokens.css, which the surface loads.
    Shared with the web, so every surface draws the same thing. */
 
 /* Text helpers the components use */

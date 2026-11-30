@@ -1,4 +1,4 @@
-// Gerado de toneorg/server@5bc37447be29 (packages/shared/src/budget.ts). Não edite aqui.
+// Gerado de toneorg/extension@22ae0b968724 (packages/shared/src/budget.ts). Não edite aqui.
 import * as z from "zod";
 
 const Money = z.number().nonnegative();

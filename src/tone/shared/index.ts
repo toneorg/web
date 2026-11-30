@@ -1,8 +1,9 @@
-// Gerado de toneorg/server@5bc37447be29 (packages/shared/src/index.ts). Não edite aqui.
+// Gerado de toneorg/extension@22ae0b968724 (packages/shared/src/index.ts). Não edite aqui.
 export * from "./agent";
 export * from "./answer-rating";
 export * from "./api";
 export * from "./budget";
+export * from "./client";
 export * from "./consent";
 export * from "./decision";
 export * from "./fashion";
