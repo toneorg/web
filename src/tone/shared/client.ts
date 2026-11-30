@@ -1,4 +1,4 @@
-// Gerado de toneorg/extension@22ae0b968724 (packages/shared/src/client.ts). Não edite aqui.
+// Gerado de toneorg/extension@12135bd738c4 (packages/shared/src/client.ts). Não edite aqui.
 // Who is calling the API: the surface, its build, the protocol it speaks and the GenUI
 // components it can draw. Every client (web, mobile) sends these headers; the server
 // reads them once per request.
