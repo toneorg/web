@@ -97,6 +97,7 @@ export default function Stores() {
         suffix="para lojas"
         links={[
           { href: "#como-funciona", label: "Como funciona" },
+          { href: "/lojas/simulacao", label: "Simulação" },
           { href: "#relatorio", label: "Relatório" },
           { href: "#piloto", label: "Piloto" },
           { href: "/", label: "Para você" },
@@ -126,8 +127,8 @@ export default function Stores() {
                 <ButtonLink href="#piloto-form" size="lg">
                   Quero um piloto
                 </ButtonLink>
-                <ButtonLink href="#como-funciona" tone="outline" size="lg">
-                  Ver como funciona
+                <ButtonLink href="/lojas/simulacao" tone="outline" size="lg">
+                  Ver a simulação numa loja
                 </ButtonLink>
               </div>
             </div>
