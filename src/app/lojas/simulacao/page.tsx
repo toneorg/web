@@ -29,7 +29,7 @@ export default function SimulacaoPage() {
         cta={{ href: "/lojas#piloto-form", label: "Quero um piloto" }}
       />
       <main id="conteudo" className="flex-1 py-10 sm:py-14">
-        <Container className="flex max-w-7xl flex-col gap-8">
+        <Container className="flex max-w-[1760px]! flex-col gap-8">
           <div className="flex max-w-3xl flex-col gap-4">
             <p className="text-caption font-medium text-accent-text">Simulação</p>
             <h1 className="display-md text-ink">A tone dentro de uma loja de beleza.</h1>

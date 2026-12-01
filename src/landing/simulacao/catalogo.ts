@@ -363,27 +363,134 @@ export const CHAT_RESPOSTAS: { chave: RegExp; resposta: string }[] = [
 ];
 export const CHAT_SUGESTOES = ["E no calor, segura?", "Cobre melasma?", "É vegana?"];
 
+export type Fim = "comprou" | "trocou" | "saiu";
+
 /** Verdicts given last week, for the store to audit. Sessions are anonymous. */
-export const VEREDITOS_DADOS = [
-  { quando: "Hoje, 14:32", produto: "Base Segunda Pele", perfil: "Âncora Aurora Matte · pele oleosa", veredito: "Combina · 32Q", perguntas: "Oxida?, Transfere?", fim: "Comprou" },
-  { quando: "Hoje, 13:05", produto: "Base Hidra Cremosa", perfil: "Âncora Bela Pele · pele oleosa", veredito: "Melhor outra opção", perguntas: "Brilha?", fim: "Levou a Segunda Pele" },
-  { quando: "Hoje, 11:47", produto: "Âmbar Noir", perfil: "Ama amadeirados", veredito: "Combina, com ressalva", perguntas: "Fixa?, Projeta?", fim: "Levou a miniatura" },
-  { quando: "Ontem, 22:10", produto: "Sérum Vitamina C 10%", perfil: "Pele oleosa · usa retinol", veredito: "Combina, com um cuidado", perguntas: "Posso usar de dia?", fim: "Comprou" },
-  { quando: "Ontem, 19:58", produto: "Base Segunda Pele", perfil: "Sem âncora · pele seca", veredito: "Ainda sem certeza", perguntas: "Tem fragrância?", fim: "Saiu sem comprar" },
+export const VEREDITOS_DADOS: {
+  quando: string;
+  produto: string;
+  perfil: string;
+  nivel: Veredito;
+  veredito: string;
+  disse: string;
+  perguntas: string[];
+  fim: Fim;
+  resultado: string;
+}[] = [
+  {
+    quando: "Hoje, 14:32",
+    produto: "Base Segunda Pele",
+    perfil: "Usa Aurora Matte 230 · pele oleosa",
+    nivel: "combina",
+    veredito: "Combina · 32Q",
+    disse: "O 32Q é o seu tom nesta base. Equivale ao 230 da Aurora Matte; matte natural para pele oleosa; pode escurecer um pouco, então entre dois tons fique no mais claro.",
+    perguntas: ["Oxida?", "Transfere na máscara?"],
+    fim: "comprou",
+    resultado: "Comprou no 32Q",
+  },
+  {
+    quando: "Hoje, 13:05",
+    produto: "Base Hidra Cremosa",
+    perfil: "Usa Bela Pele 7 · pele oleosa",
+    nivel: "outra",
+    veredito: "Melhor outra opção",
+    disse: "Esta base foi feita para pele seca e tende a brilhar em pele oleosa. Para você, a Segunda Pele no 32Q segura o dia.",
+    perguntas: ["Brilha no calor?"],
+    fim: "trocou",
+    resultado: "Levou a Segunda Pele",
+  },
+  {
+    quando: "Hoje, 11:47",
+    produto: "Âmbar Noir",
+    perfil: "Ama amadeirados",
+    nivel: "ressalva",
+    veredito: "Combina, com ressalva",
+    disse: "Parecido com o que você ama, mais doce na primeira hora. Fixa mais de 8 horas. Se puder, prove a miniatura antes.",
+    perguntas: ["Fixa o dia todo?", "Projeta muito?"],
+    fim: "trocou",
+    resultado: "Levou a miniatura",
+  },
+  {
+    quando: "Ontem, 22:10",
+    produto: "Sérum Vitamina C 10%",
+    perfil: "Pele oleosa · usa retinol à noite",
+    nivel: "ressalva",
+    veredito: "Combina, com um cuidado",
+    disse: "Combina com a sua pele. Como você usa retinol à noite, passe este de manhã e nunca junto.",
+    perguntas: ["Posso usar de dia?"],
+    fim: "comprou",
+    resultado: "Comprou",
+  },
+  {
+    quando: "Ontem, 19:58",
+    produto: "Base Segunda Pele",
+    perfil: "Sem base de referência · pele seca",
+    nivel: "incerto",
+    veredito: "Ainda sem certeza",
+    disse: "Sem uma base de referência eu não consigo dizer o tom com segurança. Perguntei qual base ela usa hoje; ela não respondeu.",
+    perguntas: ["Tem fragrância?"],
+    fim: "saiu",
+    resultado: "Saiu sem comprar",
+  },
 ];
 
-/** A product sheet open for review: every attribute with its source and confidence. */
-export const FICHA_REVISAO = {
-  produto: "Base Hidra Cremosa",
-  atributos: [
-    { nome: "Acabamento", valor: "Acetinado", fonte: "Descrição da marca", confianca: "alta" },
-    { nome: "Cobertura", valor: "Média", fonte: "Descrição da marca", confianca: "alta" },
-    { nome: "Indicada para", valor: "Pele seca e normal", fonte: "Descrição + 12 avaliações", confianca: "alta" },
-    { nome: "Subtom da cartela", valor: "Quente (estimado)", fonte: "Só a foto do produto", confianca: "baixa" },
-    { nome: "Oxida?", valor: "Um pouco", fonte: "3 de 19 avaliações", confianca: "média" },
-    { nome: "Fragrância", valor: "Não informada", fonte: "Sem fonte", confianca: "lacuna" },
-  ],
-};
+export type Atributo = { nome: string; valor: string; fonte: string; confianca: "alta" | "média" | "baixa" | "lacuna" };
+
+/** The store's product sheets. The ones with open attributes wait for review. */
+export const FICHAS: { id: string; produto: string; sub: string; motivo?: string; atributos: Atributo[] }[] = [
+  {
+    id: "hidra",
+    produto: "Base Hidra Cremosa",
+    sub: "Base",
+    motivo: "Subtom estimado só pela foto; fragrância sem fonte",
+    atributos: [
+      { nome: "Acabamento", valor: "Acetinado", fonte: "Descrição da marca", confianca: "alta" },
+      { nome: "Cobertura", valor: "Média", fonte: "Descrição da marca", confianca: "alta" },
+      { nome: "Indicada para", valor: "Pele seca e normal", fonte: "Descrição e 12 avaliações", confianca: "alta" },
+      { nome: "Subtom da cartela", valor: "Quente (estimado)", fonte: "Só a foto do produto", confianca: "baixa" },
+      { nome: "Oxida?", valor: "Um pouco", fonte: "3 de 19 avaliações", confianca: "média" },
+      { nome: "Fragrância", valor: "Não informada", fonte: "Sem fonte", confianca: "lacuna" },
+    ],
+  },
+  {
+    id: "glow",
+    produto: "Base Glow Sérum",
+    sub: "Base",
+    motivo: "Equivalência com a Bela Pele Fluida estimada",
+    atributos: [
+      { nome: "Acabamento", valor: "Luminoso", fonte: "Descrição da marca", confianca: "alta" },
+      { nome: "Equivalência 33Q ↔ Bela Pele 7", valor: "Mesmo tom (estimado)", fonte: "Cartela das duas marcas", confianca: "baixa" },
+      { nome: "Em pele oleosa", valor: "Brilha na testa", fonte: "9 de 28 avaliações", confianca: "média" },
+      { nome: "Fragrância", valor: "Sem fragrância", fonte: "Lista de ingredientes", confianca: "alta" },
+    ],
+  },
+  {
+    id: "skin-tint",
+    produto: "Skin Tint FPS 30",
+    sub: "Base",
+    motivo: "Duração: a ficha diz 8 h, as avaliações dizem 4 h",
+    atributos: [
+      { nome: "Cobertura", valor: "Leve", fonte: "Descrição da marca", confianca: "alta" },
+      { nome: "Duração", valor: "8 h (marca) · 4 h (avaliações)", fonte: "Ficha e 17 de 52 avaliações", confianca: "baixa" },
+      { nome: "FPS", valor: "30", fonte: "Rótulo", confianca: "alta" },
+    ],
+  },
+  { id: "segunda-pele", produto: "Base Segunda Pele", sub: "Base", atributos: [] },
+  { id: "cobertura-total", produto: "Base Cobertura Total", sub: "Base", atributos: [] },
+  { id: "po-solto", produto: "Pó Solto Translúcido", sub: "Pele", atributos: [] },
+  { id: "serum-c", produto: "Sérum Vitamina C 10%", sub: "Skincare", atributos: [] },
+  { id: "ambar-noir", produto: "Âmbar Noir", sub: "Perfume", atributos: [] },
+];
+
+/** Weekly gain over the control group during the pilot, with its 95% interval. */
+export const GANHO_SEMANAS = [
+  { semana: "S1", ganho: 4, min: -9, max: 17 },
+  { semana: "S2", ganho: 9, min: -3, max: 21 },
+  { semana: "S3", ganho: 12, min: 1, max: 23 },
+  { semana: "S4", ganho: 14, min: 4, max: 24 },
+  { semana: "S5", ganho: 16, min: 7, max: 25 },
+  { semana: "S6", ganho: 15, min: 6, max: 24 },
+];
 
 export const MAPA_DUVIDAS = [
   { grupo: "Qual é o meu tom nesta marca?", peso: 100, fontes: "Google, perguntas da loja", liga: "Equivalência de tom", tipo: "Pergunta âncora" },

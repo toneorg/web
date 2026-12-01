@@ -9,6 +9,10 @@ export type Aba = "resultado" | "duvidas" | "vereditos" | "mapa" | "config";
 export type Mensagem = { de: "ela" | "tone"; texto: string };
 
 export type Config = {
+  /** "loja": tone's pieces take the store's color, corners and type; "tone": tone's own look. */
+  estilo: "loja" | "tone";
+  corAcao: "marca" | "detalhe";
+  cantos: "loja" | "arredondados";
   botaoTexto: string;
   lado: "direita" | "esquerda";
   holdout: number;
@@ -39,8 +43,12 @@ export type Estado = {
   perfumeAncora?: string;
   feedback?: string;
   aba: Aba;
-  fichaAberta: boolean;
+  vereditoSel: number;
+  filtroVeredito: "todos" | "comprou" | "saiu" | "incerto";
+  catalogo: "fichas" | "mapa";
+  fichaSel: string;
   aprovados: string[];
+  publicado: boolean;
   config: Config;
   /** The element the tour points at, by its data-marca. */
   destaque?: string;
@@ -49,6 +57,9 @@ export type Estado = {
 export type Atualizar = (mudanca: Partial<Estado> | ((atual: Estado) => Partial<Estado>)) => void;
 
 export const CONFIG_INICIAL: Config = {
+  estilo: "loja",
+  corAcao: "marca",
+  cantos: "loja",
   botaoTexto: "Me ajuda a escolher",
   lado: "direita",
   holdout: 15,
@@ -78,8 +89,12 @@ export const INICIAL: Estado = {
   sacola: [],
   lembrar: "fechado",
   aba: "resultado",
-  fichaAberta: false,
+  vereditoSel: 0,
+  filtroVeredito: "todos",
+  catalogo: "fichas",
+  fichaSel: "hidra",
   aprovados: [],
+  publicado: true,
   config: CONFIG_INICIAL,
 };
 
@@ -247,22 +262,22 @@ export const PASSOS: Passo[] = [
   {
     titulo: "Painel: o que a tone disse",
     texto:
-      "Os vereditos dados em nome da marca, para auditar: produto, perfil resumido, o que disse e como terminou. Sessões anônimas, sem nome nem contato.",
+      "Cada veredito dado em nome da marca, para auditar: o que a tone disse, o que ela perguntou e como terminou. Sessões anônimas, sem nome nem contato.",
     rf: "v2",
     cena: noPainel("vereditos", { destaque: "vereditos" }),
   },
   {
-    titulo: "Painel: mapa de dúvidas e fichas",
+    titulo: "Painel: fichas e mapa de dúvidas",
     texto:
-      "O mapa da categoria, com fonte e peso de cada dúvida, ligado ao atributo que responde. Abaixo, uma ficha aberta: cada atributo com fonte e confiança, para aprovar ou corrigir.",
+      "As fichas que a tone montou do catálogo. As que têm atributo com confiança baixa esperam revisão: cada atributo com fonte e confiança, para confirmar ou corrigir. Ao lado, o mapa de dúvidas da categoria.",
     rf: "RF-80, RF-81, RF-63",
-    cena: noPainel("mapa", { fichaAberta: true, destaque: "ficha" }),
+    cena: noPainel("mapa", { fichaSel: "hidra", destaque: "ficha" }),
   },
   {
-    titulo: "Painel: configurações",
+    titulo: "Painel: a tone com a cara da loja",
     texto:
-      "Texto e lado do botão, abordagem proativa, subcategorias, tamanho do grupo de controle e temas sensíveis. Mude algo e volte à loja para ver.",
-    rf: "RF-64, RNF-12",
-    cena: noPainel("config", { destaque: "config" }),
+      "Por padrão, os componentes da tone seguem a loja: cor, cantos e fonte lidos do tema, sempre com “por tone”. Dá para ajustar ou usar o visual da tone. Mude e volte à loja para ver.",
+    rf: "RF-64",
+    cena: noPainel("config", { destaque: "aparencia" }),
   },
 ];

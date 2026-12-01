@@ -6,7 +6,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { CheckMark } from "@/landing/icons";
 import { LOJA, type Produto, type Veredito } from "./catalogo";
-import type { Estado } from "./estado";
+import type { Config, Estado } from "./estado";
 
 /** The store's brand colors as CSS variables, set once on the store's root. */
 export const temaDaLoja = {
@@ -17,6 +17,64 @@ export const temaDaLoja = {
   "--loja-suave": LOJA.cores.suave,
   "--loja-detalhe": LOJA.cores.detalhe,
 } as CSSProperties;
+
+/**
+ * The look of tone's pieces inside the store, as CSS variables every tone surface
+ * reads (--tw-*). "loja" takes the store's action color, corners and type, read
+ * from its theme; "tone" keeps tone's own coral, pills and serif. The "por tone"
+ * signature stays in both.
+ */
+export function temaTone(c: Pick<Config, "estilo" | "corAcao" | "cantos">) {
+  if (c.estilo === "tone") {
+    return {
+      "--tw-acao": "var(--color-accent)",
+      "--tw-sobre-acao": "var(--color-on-accent)",
+      "--tw-acao-texto": "var(--color-accent-text)",
+      "--tw-acao-suave": "var(--color-accent-soft)",
+      "--tw-escolha": "var(--color-ink)",
+      "--tw-sobre-escolha": "var(--color-on-ink)",
+      "--tw-sombra-acao": "var(--shadow-glow)",
+      "--tw-raio-botao": "999px",
+      "--tw-raio-cartao": "var(--radius-panel)",
+      "--tw-raio-folha": "var(--radius-card)",
+      "--tw-fonte-titulo": "var(--font-display)",
+      "--tw-peso-titulo": "400",
+      "--tw-italico": "italic",
+      "--tw-borda":
+        "linear-gradient(140deg, var(--color-accent) 0%, color-mix(in oklab, var(--color-accent) 35%, var(--color-accent-soft)) 40%, var(--color-rule) 100%)",
+      "--tw-sombra-cartao": "0 28px 60px -32px color-mix(in oklab, var(--color-accent) 55%, transparent)",
+    } as CSSProperties;
+  }
+  const dourado = c.corAcao === "detalhe";
+  const retos = c.cantos === "loja";
+  const borda = "color-mix(in oklab, var(--tw-acao) 45%, transparent)";
+  return {
+    "--tw-acao": dourado ? "var(--loja-detalhe)" : "var(--loja-marca)",
+    // Gold carries dark text: light text on it would not reach 4.5:1.
+    "--tw-sobre-acao": dourado ? "var(--loja-tinta)" : "var(--loja-sobre-marca)",
+    "--tw-acao-texto": "var(--loja-marca)",
+    "--tw-acao-suave": "var(--loja-suave)",
+    "--tw-escolha": "var(--loja-tinta)",
+    "--tw-sobre-escolha": "var(--loja-fundo)",
+    "--tw-sombra-acao": "none",
+    "--tw-raio-botao": retos ? "2px" : "999px",
+    "--tw-raio-cartao": retos ? "4px" : "var(--radius-panel)",
+    "--tw-raio-folha": retos ? "6px" : "var(--radius-card)",
+    "--tw-fonte-titulo": "var(--font-sans)",
+    "--tw-peso-titulo": "600",
+    "--tw-italico": "normal",
+    "--tw-borda": `linear-gradient(${borda}, ${borda})`,
+    "--tw-sombra-cartao": "0 16px 36px -24px color-mix(in oklab, var(--loja-tinta) 40%, transparent)",
+  } as CSSProperties;
+}
+
+/** Class pieces that read the variables above. */
+export const tw = {
+  acao: "bg-(--tw-acao) text-(--tw-sobre-acao) shadow-(--tw-sombra-acao)",
+  titulo: "font-(family-name:--tw-fonte-titulo) [font-weight:var(--tw-peso-titulo)]",
+  pergunta: "font-(family-name:--tw-fonte-titulo) [font-weight:var(--tw-peso-titulo)] [font-style:var(--tw-italico)]",
+  moldura: "bg-(image:--tw-borda) shadow-(--tw-sombra-cartao)",
+};
 
 /** The store's own main button: square-ish, uppercase, in the store's brand color. */
 export const botaoLoja =
@@ -62,8 +120,8 @@ export function Escolha({
       type="button"
       aria-pressed={ativa}
       onClick={onClick}
-      className={`press inline-flex min-h-11 items-center rounded-full px-4 text-small transition-[background-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
-        ativa ? "bg-ink text-on-ink" : "bg-surface text-ink shadow-raised hover:bg-paper"
+      className={`press inline-flex min-h-11 items-center rounded-(--tw-raio-botao) px-4 text-small transition-[background-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+        ativa ? "bg-(--tw-escolha) text-(--tw-sobre-escolha)" : "bg-surface text-ink shadow-raised hover:bg-paper"
       }`}
     >
       {children}
@@ -73,8 +131,8 @@ export function Escolha({
 
 export function SeloVeredito({ veredito, children }: { veredito: Veredito; children: ReactNode }) {
   const estilo: Record<Veredito, string> = {
-    combina: "bg-accent text-on-accent",
-    ressalva: "bg-accent-soft text-accent-text",
+    combina: "bg-(--tw-acao) text-(--tw-sobre-acao)",
+    ressalva: "bg-(--tw-acao-suave) text-(--tw-acao-texto)",
     outra: "bg-sunken text-graphite",
     incerto: "bg-surface text-graphite shadow-raised",
   };
@@ -90,7 +148,7 @@ export function SeloVeredito({ veredito, children }: { veredito: Veredito; child
 export function CabecalhoTone({ titulo }: { titulo: string }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <p className="text-caption font-semibold text-accent-text">{titulo}</p>
+      <p className="text-caption font-semibold text-(--tw-acao-texto)">{titulo}</p>
       <p className="text-label text-graphite">por tone</p>
     </div>
   );
