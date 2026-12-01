@@ -5,7 +5,7 @@
 import { CheckMark } from "@/landing/icons";
 import { TOM_INDICADO, produto as acharProduto } from "./catalogo";
 import type { Atualizar, Estado } from "./estado";
-import { CabecalhoTone, Marca, ProdutoDesenho, botaoLoja } from "./partes";
+import { CabecalhoTone, Marca, ProdutoDesenho, botaoLoja, tw } from "./partes";
 
 const preco = (texto: string) => Number(texto.replace(/[^\d,]/g, "").replace(",", "."));
 const reais = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -52,8 +52,8 @@ export function Sacola({ estado, atualizar }: { estado: Estado; atualizar: Atual
         </ul>
 
         <Marca id="sacola-tone" estado={estado}>
-          <div className="ring-warm rounded-panel p-px">
-            <div className="flex flex-col gap-3 rounded-[calc(var(--radius-panel)-1px)] bg-surface p-5 text-ink">
+          <div className={`${tw.moldura} rounded-(--tw-raio-cartao) p-px`}>
+            <div className="flex flex-col gap-3 rounded-[calc(var(--tw-raio-cartao)-1px)] bg-surface p-5 text-ink">
               <CabecalhoTone titulo="Antes de pagar" />
               {base && base.tom !== TOM_INDICADO && estado.ancora ? (
                 <div className="flex flex-col gap-2">
@@ -65,7 +65,7 @@ export function Sacola({ estado, atualizar }: { estado: Estado; atualizar: Atual
                     onClick={() =>
                       atualizar((s) => ({ sacola: s.sacola.map((l) => (l.startsWith("segunda-pele|") ? `segunda-pele|${TOM_INDICADO}` : l)) }))
                     }
-                    className="press inline-flex min-h-10 items-center self-start rounded-full bg-accent px-4 text-caption font-medium text-on-accent shadow-glow"
+                    className="press inline-flex min-h-10 items-center self-start rounded-(--tw-raio-botao) bg-(--tw-acao) px-4 text-caption font-medium text-(--tw-sobre-acao) shadow-(--tw-sombra-acao)"
                   >
                     Trocar para o {TOM_INDICADO}
                   </button>
@@ -80,7 +80,7 @@ export function Sacola({ estado, atualizar }: { estado: Estado; atualizar: Atual
                 <Visto />A Lume troca o tom grátis em 30 dias, mesmo com o produto aberto.
               </p>
               {!temPo ? (
-                <div className="flex items-center gap-3 rounded-panel bg-paper p-3">
+                <div className="flex items-center gap-3 rounded-(--tw-raio-cartao) bg-paper p-3">
                   <span className="grid size-12 shrink-0 place-items-center rounded-thumb bg-surface">
                     <ProdutoDesenho produto={acharProduto("po-solto")} className="h-9 w-auto" />
                   </span>
@@ -91,7 +91,7 @@ export function Sacola({ estado, atualizar }: { estado: Estado; atualizar: Atual
                   <button
                     type="button"
                     onClick={() => atualizar((s) => ({ sacola: [...s.sacola, "po-solto"] }))}
-                    className="press inline-flex min-h-10 items-center rounded-full bg-surface px-3.5 text-caption font-medium shadow-raised"
+                    className="press inline-flex min-h-10 items-center rounded-(--tw-raio-botao) bg-surface px-3.5 text-caption font-medium shadow-raised"
                   >
                     + R$ 59,90
                   </button>
@@ -127,7 +127,7 @@ export function Sacola({ estado, atualizar }: { estado: Estado; atualizar: Atual
 
 function Visto() {
   return (
-    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent text-on-accent">
+    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-(--tw-acao) text-(--tw-sobre-acao)">
       <CheckMark className="size-3" />
     </span>
   );

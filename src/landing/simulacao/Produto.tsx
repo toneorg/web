@@ -18,7 +18,7 @@ import {
   vereditoDoTom,
 } from "./catalogo";
 import type { Atualizar, Estado } from "./estado";
-import { CabecalhoTone, Escolha, Estrelas, Marca, ProdutoDesenho, SeloVeredito, botaoLoja } from "./partes";
+import { CabecalhoTone, Escolha, Estrelas, Marca, ProdutoDesenho, SeloVeredito, botaoLoja, tw } from "./partes";
 
 type Props = { estado: Estado; atualizar: Atualizar };
 
@@ -106,7 +106,7 @@ function Cartela({ estado, atualizar }: Props) {
     <div className="flex flex-col gap-2">
       <p className="text-small">
         Tom: <span className="font-semibold">{estado.tom}</span>
-        {estado.ancora && estado.tom === TOM_INDICADO ? <span className="text-accent-text"> · o seu, pela tone</span> : null}
+        {estado.ancora && estado.tom === TOM_INDICADO ? <span className="text-(--tw-acao-texto)"> · o seu, pela tone</span> : null}
       </p>
       <ul className="flex flex-wrap gap-2.5" aria-label="Cartela de tons">
         {TONS_BASE.map((t) => (
@@ -125,23 +125,23 @@ function Cartela({ estado, atualizar }: Props) {
       </ul>
       {estado.empurrao && !estado.ancora ? (
         <Marca id="empurrao" estado={estado}>
-          <div className="step-in mt-1 flex flex-col gap-3 rounded-panel bg-surface p-4 text-ink shadow-raised">
+          <div className="step-in mt-1 flex flex-col gap-3 rounded-(--tw-raio-cartao) bg-surface p-4 text-ink shadow-raised">
             <CabecalhoTone titulo="Em dúvida entre tons?" />
-            <p className="font-display text-[1.25rem] leading-snug">
+            <p className={`${tw.titulo} text-[1.25rem] leading-snug`}>
               Me diz a base que você usa hoje e eu digo qual é o seu tom aqui.
             </p>
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => atualizar({ folha: 0, destaque: undefined })}
-                className="press inline-flex min-h-10 items-center rounded-full bg-accent px-4 text-caption font-medium text-on-accent shadow-glow"
+                className="press inline-flex min-h-10 items-center rounded-(--tw-raio-botao) bg-(--tw-acao) px-4 text-caption font-medium text-(--tw-sobre-acao) shadow-(--tw-sombra-acao)"
               >
                 Descobrir meu tom
               </button>
               <button
                 type="button"
                 onClick={() => atualizar({ empurrao: false, destaque: undefined })}
-                className="inline-flex min-h-10 items-center rounded-full px-3 text-caption text-graphite hover:bg-sunken"
+                className="inline-flex min-h-10 items-center rounded-(--tw-raio-botao) px-3 text-caption text-graphite hover:bg-sunken"
               >
                 Agora não
               </button>
@@ -170,17 +170,17 @@ function VereditoTone({ estado, atualizar, produto: p }: Props & { produto: Prod
   return (
     <div className="flex flex-col gap-4 text-ink">
       <Marca id="veredito" estado={estado}>
-        <div className="ring-warm rounded-panel p-px">
-          <div className="flex flex-col gap-4 rounded-[calc(var(--radius-panel)-1px)] bg-surface p-5">
+        <div className={`${tw.moldura} rounded-(--tw-raio-cartao) p-px`}>
+          <div className="flex flex-col gap-4 rounded-[calc(var(--tw-raio-cartao)-1px)] bg-surface p-5">
             <CabecalhoTone titulo="Combina com você?" />
             {semPerfil ? (
               <div className="flex flex-col gap-3">
-                <p className="font-display text-[1.375rem] leading-snug italic">Qual destes 12 tons é o seu?</p>
+                <p className={`${tw.pergunta} text-[1.375rem] leading-snug`}>Qual destes 12 tons é o seu?</p>
                 <p className="text-small text-graphite">Três perguntas, sem cadastro. Eu traduzo a base que você já usa.</p>
                 <button
                   type="button"
                   onClick={() => atualizar({ folha: 0, destaque: undefined })}
-                  className="press inline-flex min-h-11 items-center self-start rounded-full bg-accent px-5 text-ui font-medium text-on-accent shadow-glow"
+                  className="press inline-flex min-h-11 items-center self-start rounded-(--tw-raio-botao) bg-(--tw-acao) px-5 text-ui font-medium text-(--tw-sobre-acao) shadow-(--tw-sombra-acao)"
                 >
                   Descobrir meu tom
                 </button>
@@ -204,13 +204,13 @@ function VereditoTone({ estado, atualizar, produto: p }: Props & { produto: Prod
                 {doTom && estado.tom !== TOM_INDICADO ? (
                   <>
                     <SeloVeredito veredito={doTom.veredito}>{doTom.veredito === "ressalva" ? "Quase" : "Não é o seu tom"}</SeloVeredito>
-                    <p key={estado.tom} className="step-in font-display text-[1.5rem] leading-snug">
+                    <p key={estado.tom} className={`step-in ${tw.titulo} text-[1.5rem] leading-snug`}>
                       {doTom.texto}
                     </p>
                     <button
                       type="button"
                       onClick={() => atualizar({ tom: TOM_INDICADO })}
-                      className="press inline-flex min-h-10 items-center self-start rounded-full bg-surface px-4 text-caption font-medium shadow-raised"
+                      className="press inline-flex min-h-10 items-center self-start rounded-(--tw-raio-botao) bg-surface px-4 text-caption font-medium shadow-raised"
                     >
                       Voltar para o {TOM_INDICADO}
                     </button>
@@ -220,7 +220,7 @@ function VereditoTone({ estado, atualizar, produto: p }: Props & { produto: Prod
                     <SeloVeredito veredito={p.id === "ambar-noir" ? "ressalva" : p.veredito}>
                       {p.id === "ambar-noir" ? "Combina, com ressalva" : p.selo}
                     </SeloVeredito>
-                    <p className="font-display text-[1.5rem] leading-snug">{v.titulo}</p>
+                    <p className={`${tw.titulo} text-[1.5rem] leading-snug`}>{v.titulo}</p>
                     <Motivos motivos={v.motivos} />
                   </>
                 )}
@@ -242,9 +242,9 @@ function VereditoTone({ estado, atualizar, produto: p }: Props & { produto: Prod
             ))}
           </div>
           {pergunta ? (
-            <div key={pergunta.id} className="step-in flex flex-col gap-2 rounded-panel bg-surface p-4 shadow-raised">
+            <div key={pergunta.id} className="step-in flex flex-col gap-2 rounded-(--tw-raio-cartao) bg-surface p-4 shadow-raised">
               <p className="text-small">{pergunta.resposta}</p>
-              <p className={`text-caption ${pergunta.lacuna ? "text-accent-text" : "text-graphite"}`}>
+              <p className={`text-caption ${pergunta.lacuna ? "text-(--tw-acao-texto)" : "text-graphite"}`}>
                 {pergunta.lacuna ? "Foi para o relatório de dúvidas da loja" : `Fonte: ${pergunta.fonte}`}
               </p>
             </div>
@@ -265,7 +265,7 @@ function VereditoTone({ estado, atualizar, produto: p }: Props & { produto: Prod
                   <button
                     type="button"
                     onClick={() => atualizar({ produtoId: id, pergunta: null, tom: TOM_INDICADO, destaque: undefined })}
-                    className="flex w-full items-center gap-3 rounded-panel bg-surface p-3 text-start shadow-raised hover:bg-paper"
+                    className="flex w-full items-center gap-3 rounded-(--tw-raio-cartao) bg-surface p-3 text-start shadow-raised hover:bg-paper"
                   >
                     <span className="grid size-14 shrink-0 place-items-center rounded-thumb bg-paper">
                       <ProdutoDesenho produto={alt} className="h-11 w-auto" />
@@ -281,7 +281,7 @@ function VereditoTone({ estado, atualizar, produto: p }: Props & { produto: Prod
               );
             })}
           </ul>
-          <div className="flex items-center gap-3 rounded-panel bg-surface p-3 shadow-raised">
+          <div className="flex items-center gap-3 rounded-(--tw-raio-cartao) bg-surface p-3 shadow-raised">
             <span className="grid size-14 shrink-0 place-items-center rounded-thumb bg-paper">
               <ProdutoDesenho produto={acharProduto("po-solto")} className="h-11 w-auto" />
             </span>
@@ -306,7 +306,7 @@ function Motivos({ motivos }: { motivos: { a_favor: boolean; texto: string }[] }
       {motivos.map((m) => (
         <li key={m.texto} className="flex items-start gap-2.5 text-small">
           {m.a_favor ? (
-            <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent text-on-accent">
+            <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-(--tw-acao) text-(--tw-sobre-acao)">
               <CheckMark className="size-3" />
             </span>
           ) : (
@@ -325,7 +325,7 @@ function PerguntaUnica({ selo, titulo, opcoes, escolher }: { selo: string; titul
   return (
     <div className="flex flex-col gap-3">
       <SeloVeredito veredito="incerto">{selo}</SeloVeredito>
-      <p className="font-display text-[1.375rem] leading-snug italic">{titulo}</p>
+      <p className={`${tw.pergunta} text-[1.375rem] leading-snug`}>{titulo}</p>
       <div className="flex flex-wrap gap-2">
         {opcoes.map((o) => (
           <Escolha key={o} ativa={false} onClick={() => escolher(o)}>
@@ -364,7 +364,7 @@ function Conversa({ estado, atualizar }: Props) {
   };
   return (
     <Marca id="chat" estado={estado}>
-      <div className="flex flex-col gap-3 rounded-panel bg-surface p-4 shadow-raised">
+      <div className="flex flex-col gap-3 rounded-(--tw-raio-cartao) bg-surface p-4 shadow-raised">
         <div className="flex items-center justify-between">
           <p className="text-small font-medium">Pergunte do seu jeito</p>
           <span className="rounded-tag bg-sunken px-2 py-0.5 text-label text-graphite">v2</span>
@@ -374,15 +374,15 @@ function Conversa({ estado, atualizar }: Props) {
             {estado.chat.map((m, i) => (
               <li
                 key={`${i}-${m.texto}`}
-                className={`step-in max-w-[85%] rounded-panel px-3.5 py-2.5 text-small ${
-                  m.de === "ela" ? "self-end bg-ink text-on-ink" : "self-start bg-paper text-ink"
+                className={`step-in max-w-[85%] rounded-(--tw-raio-cartao) px-3.5 py-2.5 text-small ${
+                  m.de === "ela" ? "self-end bg-(--tw-escolha) text-(--tw-sobre-escolha)" : "self-start bg-paper text-ink"
                 }`}
               >
                 {m.texto}
               </li>
             ))}
             {digitando ? (
-              <li className="inline-flex gap-1 self-start rounded-panel bg-paper px-3.5 py-3">
+              <li className="inline-flex gap-1 self-start rounded-(--tw-raio-cartao) bg-paper px-3.5 py-3">
                 {[0, 1, 2].map((i) => (
                   <span key={i} className="dot-pulse size-1.5 rounded-full bg-graphite" style={{ ["--i" as string]: i }} />
                 ))}
@@ -396,7 +396,7 @@ function Conversa({ estado, atualizar }: Props) {
               key={s}
               type="button"
               onClick={() => enviar(s)}
-              className="inline-flex min-h-8 items-center rounded-full bg-paper px-3 text-caption text-ink hover:bg-sunken"
+              className="inline-flex min-h-8 items-center rounded-(--tw-raio-botao) bg-paper px-3 text-caption text-ink hover:bg-sunken"
             >
               {s}
             </button>
@@ -413,7 +413,7 @@ function Conversa({ estado, atualizar }: Props) {
             placeholder="Ex.: dá para usar com esponja?"
             className="min-h-11 flex-1 rounded-input border border-rule bg-surface px-4 text-body text-ink placeholder:text-graphite focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           />
-          <button type="submit" className="press inline-flex min-h-11 items-center rounded-full bg-ink px-4 text-caption font-medium text-on-ink">
+          <button type="submit" className="press inline-flex min-h-11 items-center rounded-(--tw-raio-botao) bg-(--tw-escolha) px-4 text-caption font-medium text-(--tw-sobre-escolha)">
             Enviar
           </button>
         </form>
@@ -442,7 +442,7 @@ function Guia({ produto: p }: { produto: Produto }) {
           ],
         };
   return (
-    <details className="group rounded-panel bg-surface p-4 shadow-raised">
+    <details className="group rounded-(--tw-raio-cartao) bg-surface p-4 shadow-raised">
       <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-3 text-small font-medium">
         Guia rápido: {guia.titulo}
         <span className="text-graphite transition-transform duration-150 group-open:rotate-45">+</span>
@@ -459,10 +459,10 @@ function Guia({ produto: p }: { produto: Produto }) {
 function LembrarDeMim({ estado, atualizar }: Props) {
   return (
     <Marca id="lembrar" estado={estado}>
-      <div className="flex flex-col gap-3 rounded-panel bg-surface p-4 shadow-raised">
+      <div className="flex flex-col gap-3 rounded-(--tw-raio-cartao) bg-surface p-4 shadow-raised">
         {estado.lembrar === "salvo" ? (
           <p className="flex items-center gap-2 text-small">
-            <CheckMark className="size-4 text-accent-text" />
+            <CheckMark className="size-4 text-(--tw-acao-texto)" />
             Pronto. Na próxima loja com a tone, é só entrar com o seu e-mail.
           </p>
         ) : (
@@ -478,7 +478,7 @@ function LembrarDeMim({ estado, atualizar }: Props) {
                 <button
                   type="button"
                   onClick={() => atualizar({ lembrar: "aberto" })}
-                  className="press inline-flex min-h-10 shrink-0 items-center rounded-full bg-surface px-4 text-caption font-medium shadow-raised"
+                  className="press inline-flex min-h-10 shrink-0 items-center rounded-(--tw-raio-botao) bg-surface px-4 text-caption font-medium shadow-raised"
                 >
                   Quero
                 </button>
@@ -492,7 +492,7 @@ function LembrarDeMim({ estado, atualizar }: Props) {
                 <button
                   type="button"
                   onClick={() => atualizar({ lembrar: "salvo" })}
-                  className="press inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-5 text-caption font-medium text-on-ink"
+                  className="press inline-flex min-h-11 items-center justify-center rounded-(--tw-raio-botao) bg-(--tw-escolha) px-5 text-caption font-medium text-(--tw-sobre-escolha)"
                 >
                   Enviar código
                 </button>

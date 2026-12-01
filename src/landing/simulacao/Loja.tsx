@@ -7,7 +7,7 @@
 import { CrossMark } from "@/landing/icons";
 import { COMPARACAO, LOJA, PRODUTOS, TOM_INDICADO, type Veredito, produto as acharProduto } from "./catalogo";
 import type { Atualizar, Estado } from "./estado";
-import { CabecalhoTone, Escolha, Marca, ProdutoDesenho, SeloVeredito, temaDaLoja } from "./partes";
+import { CabecalhoTone, Escolha, Marca, ProdutoDesenho, SeloVeredito, temaDaLoja, temaTone, tw } from "./partes";
 import { PaginaProduto } from "./Produto";
 import { Pedido, Sacola } from "./Sacola";
 
@@ -17,7 +17,7 @@ export function Loja({ estado, atualizar }: Props) {
   const mostraBotao = estado.cena !== "produto" && estado.cena !== "sacola" && estado.cena !== "pedido" && estado.folha === null && !estado.comparando;
   const lado = estado.config.lado === "direita" ? "right-4" : "left-4";
   return (
-    <div style={temaDaLoja} className="@container relative flex h-full flex-col bg-(--loja-fundo) text-(--loja-tinta)">
+    <div style={{ ...temaDaLoja, ...temaTone(estado.config) }} className="@container relative flex h-full flex-col bg-(--loja-fundo) text-(--loja-tinta)">
       <p className="bg-(--loja-marca) px-4 py-1.5 text-center text-label tracking-wide text-(--loja-sobre-marca)">
         FRETE GRÁTIS ACIMA DE R$ 149 · TROCA DE TOM GRÁTIS EM 30 DIAS
       </p>
@@ -30,15 +30,15 @@ export function Loja({ estado, atualizar }: Props) {
         {estado.cena === "pedido" ? <Pedido atualizar={atualizar} /> : null}
       </div>
       {mostraBotao ? (
-        <Marca id="botao" estado={estado} className={`absolute bottom-4 z-10 rounded-full ${lado}`}>
+        <Marca id="botao" estado={estado} className={`absolute bottom-4 z-10 rounded-(--tw-raio-botao) ${lado}`}>
           <button
             type="button"
             onClick={() => atualizar({ folha: 0, destaque: undefined })}
-            className="press inline-flex min-h-11 items-center gap-2 rounded-full bg-ink ps-4 pe-5 text-small font-medium text-on-ink shadow-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="press inline-flex min-h-11 items-center gap-2 rounded-(--tw-raio-botao) bg-(--tw-escolha) ps-4 pe-5 text-small font-medium text-(--tw-sobre-escolha) shadow-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
-            <span className="size-1.5 rounded-full bg-accent-on-ink" aria-hidden />
+            <span className="size-1.5 rounded-full bg-(--tw-acao-suave)" aria-hidden />
             {estado.config.botaoTexto}
-            <span className="text-label font-normal text-on-ink/70">por tone</span>
+            <span className="text-label font-normal text-(--tw-sobre-escolha)/70">por tone</span>
           </button>
         </Marca>
       ) : null}
@@ -131,8 +131,8 @@ function Retorno({ estado, atualizar }: Props) {
   const opcoes = ["Ficou certo", "Ficou claro", "Ficou escuro", "Ainda não usei"];
   return (
     <Marca id="retorno" estado={estado}>
-      <div className="ring-warm step-in rounded-panel p-px">
-        <div className="flex flex-col gap-3 rounded-[calc(var(--radius-panel)-1px)] bg-surface p-5 text-ink">
+      <div className={`${tw.moldura} step-in rounded-(--tw-raio-cartao) p-px`}>
+        <div className="flex flex-col gap-3 rounded-[calc(var(--tw-raio-cartao)-1px)] bg-surface p-5 text-ink">
           <CabecalhoTone titulo="Oi de novo" />
           {estado.feedback ? (
             <p className="text-small">
@@ -141,7 +141,7 @@ function Retorno({ estado, atualizar }: Props) {
             </p>
           ) : (
             <>
-              <p className="font-display text-[1.375rem] leading-snug">
+              <p className={`${tw.titulo} text-[1.375rem] leading-snug`}>
                 Você levou a Segunda Pele no tom {TOM_INDICADO} há 10 dias. O tom ficou certo?
               </p>
               <div className="flex flex-wrap gap-2">
@@ -171,7 +171,7 @@ function FolhaPerguntas({ estado, atualizar }: Props) {
   const fechar = () => atualizar({ folha: null, destaque: undefined });
   return (
     <div className="absolute inset-0 z-20 flex items-end bg-scrim @2xl:items-center @2xl:justify-center">
-      <div className="sheet-in flex max-h-[92%] w-full flex-col gap-5 overflow-y-auto rounded-t-card bg-surface p-6 text-ink @2xl:max-w-md @2xl:rounded-card">
+      <div className="sheet-in flex max-h-[92%] w-full flex-col gap-5 overflow-y-auto rounded-t-(--tw-raio-folha) bg-surface p-6 text-ink @2xl:max-w-md @2xl:rounded-(--tw-raio-folha)">
         <div className="flex items-center justify-between">
           <p className="text-caption font-medium">
             {estado.config.botaoTexto} <span className="font-normal text-graphite">· por tone</span>
@@ -182,13 +182,13 @@ function FolhaPerguntas({ estado, atualizar }: Props) {
         </div>
         <ol className="flex gap-1.5" aria-label={`Pergunta ${passo + 1} de 3`}>
           {[0, 1, 2].map((i) => (
-            <li key={i} className={`h-1 flex-1 rounded-full ${i <= passo ? "bg-accent" : "bg-sunken"}`} />
+            <li key={i} className={`h-1 flex-1 rounded-full ${i <= passo ? "bg-(--tw-acao)" : "bg-sunken"}`} />
           ))}
         </ol>
 
         {passo === 0 ? (
           <Marca id="ancora" estado={estado} className="flex flex-col gap-4">
-            <p className="font-display text-[1.5rem] leading-snug italic">Qual base você usa hoje, e em que tom?</p>
+            <p className={`${tw.pergunta} text-[1.5rem] leading-snug`}>Qual base você usa hoje, e em que tom?</p>
             <p className="text-small text-graphite">Eu traduzo para os tons da Lume. Se não usar nenhuma, tudo bem.</p>
             <div className="flex flex-col items-start gap-2">
               {ANCORAS.map((a) => (
@@ -203,7 +203,7 @@ function FolhaPerguntas({ estado, atualizar }: Props) {
 
         {passo === 1 ? (
           <div className="flex flex-col gap-4">
-            <p className="font-display text-[1.5rem] leading-snug italic">Como sua pele fica no fim do dia?</p>
+            <p className={`${tw.pergunta} text-[1.5rem] leading-snug`}>Como sua pele fica no fim do dia?</p>
             <div className="flex flex-wrap gap-2">
               {PELES.map((p) => (
                 <Escolha key={p} ativa={estado.pele === p} onClick={() => atualizar({ pele: p, folha: 2 })}>
@@ -216,7 +216,7 @@ function FolhaPerguntas({ estado, atualizar }: Props) {
 
         {passo === 2 ? (
           <div className="flex flex-col gap-4">
-            <p className="font-display text-[1.5rem] leading-snug italic">O que mais importa nessa base?</p>
+            <p className={`${tw.pergunta} text-[1.5rem] leading-snug`}>O que mais importa nessa base?</p>
             <p className="text-small text-graphite">Escolha até duas.</p>
             <div className="flex flex-wrap gap-2">
               {PRIORIDADES.map((p) => {
@@ -243,7 +243,7 @@ function FolhaPerguntas({ estado, atualizar }: Props) {
                     : { folha: null, cena: "vitrine", destaque: undefined },
                 )
               }
-              className="press mt-2 inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 text-ui font-medium text-on-accent shadow-glow"
+              className="press mt-2 inline-flex min-h-12 items-center justify-center rounded-(--tw-raio-botao) bg-(--tw-acao) px-6 text-ui font-medium text-(--tw-sobre-acao) shadow-(--tw-sombra-acao)"
             >
               {naPagina ? "Ver meu veredito" : "Ver as bases que combinam"}
             </button>
@@ -275,7 +275,7 @@ function Vitrine({ estado, atualizar }: Props) {
         <p className="text-caption opacity-70">Início › Pele › Bases</p>
         <p className="text-[1.625rem] leading-tight font-semibold tracking-tight">Bases</p>
       </div>
-      <div className="flex flex-col gap-3 rounded-panel bg-surface p-4 text-ink shadow-raised">
+      <div className="flex flex-col gap-3 rounded-(--tw-raio-cartao) bg-surface p-4 text-ink shadow-raised">
         <CabecalhoTone titulo="Ordenado pra você" />
         <p className="text-small text-graphite">
           {estado.ancora ?? "Sem base de referência"} · pele {estado.pele?.toLowerCase() ?? "não informada"}
@@ -286,12 +286,12 @@ function Vitrine({ estado, atualizar }: Props) {
             {FILTROS.map((f, i) => (
               <li
                 key={f.nome}
-                className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-caption ${
-                  i === 0 ? "bg-ink text-on-ink" : "bg-surface text-ink shadow-raised"
+                className={`inline-flex min-h-9 items-center gap-1.5 rounded-(--tw-raio-botao) px-3.5 text-caption ${
+                  i === 0 ? "bg-(--tw-escolha) text-(--tw-sobre-escolha)" : "bg-surface text-ink shadow-raised"
                 }`}
               >
                 {f.nome}
-                <span className={i === 0 ? "text-on-ink/70" : "text-graphite"}>{f.n}</span>
+                <span className={i === 0 ? "text-(--tw-sobre-escolha)/70" : "text-graphite"}>{f.n}</span>
               </li>
             ))}
           </ul>
@@ -328,12 +328,12 @@ function Vitrine({ estado, atualizar }: Props) {
         })}
       </ul>
       {estado.comparar.length >= 2 ? (
-        <div className="step-in sticky bottom-3 z-10 flex items-center justify-between gap-3 rounded-full bg-ink py-2 ps-5 pe-2 text-on-ink shadow-raised">
+        <div className="step-in sticky bottom-3 z-10 flex items-center justify-between gap-3 rounded-(--tw-raio-botao) bg-(--tw-escolha) py-2 ps-5 pe-2 text-(--tw-sobre-escolha) shadow-raised">
           <span className="text-small">{estado.comparar.length} bases marcadas</span>
           <button
             type="button"
             onClick={() => atualizar({ comparando: true })}
-            className="press inline-flex min-h-10 items-center rounded-full bg-accent px-4 text-caption font-medium text-on-accent"
+            className="press inline-flex min-h-10 items-center rounded-(--tw-raio-botao) bg-(--tw-acao) px-4 text-caption font-medium text-(--tw-sobre-acao)"
           >
             Comparar pra mim
           </button>
@@ -352,7 +352,7 @@ function Comparacao({ estado, atualizar }: Props) {
   return (
     <div className="absolute inset-0 z-20 flex items-end bg-scrim @2xl:items-center @2xl:justify-center">
       <Marca id="comparacao" estado={estado} className="w-full @2xl:max-w-2xl">
-        <div className="sheet-in flex max-h-[38rem] flex-col gap-4 overflow-y-auto rounded-t-card bg-surface p-5 text-ink @2xl:rounded-card">
+        <div className="sheet-in flex max-h-[38rem] flex-col gap-4 overflow-y-auto rounded-t-(--tw-raio-folha) bg-surface p-5 text-ink @2xl:rounded-(--tw-raio-folha)">
           <div className="flex items-center justify-between gap-3">
             <CabecalhoTone titulo="Comparando pra você" />
             <button
@@ -364,7 +364,7 @@ function Comparacao({ estado, atualizar }: Props) {
               <CrossMark className="size-4" />
             </button>
           </div>
-          <p className="font-display text-[1.375rem] leading-snug">
+          <p className={`${tw.titulo} text-[1.375rem] leading-snug`}>
             Eu levaria a {acharProduto(melhor).nome.replace("Base ", "")}.{" "}
             {melhor === "segunda-pele"
               ? "É a única que segura pele oleosa o dia todo e quase não transfere."
@@ -398,7 +398,7 @@ function Comparacao({ estado, atualizar }: Props) {
                       {linha.atributo}
                     </th>
                     {ids.map((id) => (
-                      <td key={id} className={`px-2 py-2.5 ${linha.vence === id ? "font-medium text-accent-text" : "text-ink"}`}>
+                      <td key={id} className={`px-2 py-2.5 ${linha.vence === id ? "font-medium text-(--tw-acao-texto)" : "text-ink"}`}>
                         {linha.valores[id] ?? "—"}
                       </td>
                     ))}

@@ -44,7 +44,7 @@ export function Simulacao() {
   const atual = PASSOS[passo];
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-start">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:items-start">
       {/* The tour */}
       <aside className="flex flex-col gap-5 lg:sticky lg:top-6">
         <div className="flex flex-col gap-4 rounded-card bg-surface p-6 shadow-raised">
