@@ -245,12 +245,8 @@ export default function Privacy() {
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
       <LandingNav
-        links={[
-          { href: "/#como-funciona", label: "Como funciona" },
-          { href: "/lojas", label: "Para lojas" },
-        ]}
-        secondary={{ href: "/conversas", label: "Entrar" }}
-        cta={{ href: "/#lista", label: "Entrar na lista" }}
+        links={[{ href: "/#como-funciona", label: "Como funciona" }]}
+        cta={{ href: "/#piloto", label: "Quero o piloto" }}
       />
 
       <main id="conteudo" className="flex-1 py-16 sm:py-24">

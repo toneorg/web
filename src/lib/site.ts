@@ -15,5 +15,3 @@ export const SITE_URL =
 /** Address for deletion requests and replies. Unset hides the links that would use it. */
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || undefined;
 
-/** Where the app lives once the person is signed in. */
-export const APP_PATH = "/conversas";

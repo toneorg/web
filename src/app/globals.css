@@ -107,7 +107,7 @@
 /*
   A folha (components/surface.md): a panel over a scrim, in and out with the
   design system's durations and curve. The exit is softer than the entrance.
-  Used by the app's own pages (src/conversas), where the tokens are loaded.
+  Used by the app pages, where the tokens are loaded.
 */
 @keyframes sheet-in {
   from {

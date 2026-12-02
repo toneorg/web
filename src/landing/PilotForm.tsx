@@ -2,7 +2,7 @@
 // The pilot request on /lojas. Fields follow components/field.md on the bench:
 // white, a 1px rule, 16px radius, 2px ink focus, 2px alert when invalid.
 import { useId, useRef, useState } from "react";
-import { track } from "@/conversas/analytics";
+import { track } from "@/lib/analytics";
 import { PLATFORMS, TRAFFIC } from "@/lib/leads";
 import { CONTACT_EMAIL } from "@/lib/site";
 

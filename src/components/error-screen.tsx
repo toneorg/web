@@ -25,10 +25,10 @@ export function ErrorScreen(props: { error: Error & { digest?: string }; retry: 
           Tentar de novo
         </button>
         <Link
-          href="/conversas"
+          href="/"
           className="press inline-flex min-h-11 items-center rounded-full bg-surface px-5 text-ui text-ink shadow-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
-          Voltar para a conversa
+          Voltar para o início
         </Link>
       </div>
     </main>
