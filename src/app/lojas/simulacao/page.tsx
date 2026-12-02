@@ -7,7 +7,7 @@ import { Container } from "@/landing/ui";
   A walk through tone for stores inside an invented beauty store, with every
   feature of the MVP: the anchor question, the "pra você" shelf, the verdict on
   the product page, ready questions with sources, "Lembrar de mim", the return
-  visit and the store's panel. Linked from /lojas. Not indexed while the MVP is a
+  visit and the store's panel. Not linked from the home page until #34 rebuilds it. Not indexed while the MVP is a
   draft.
 */
 
@@ -21,12 +21,12 @@ export default function SimulacaoPage() {
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
       <LandingNav
-        suffix="para lojas"
+        suffix="simulação"
         links={[
-          { href: "/lojas#como-funciona", label: "Como funciona" },
-          { href: "/lojas#piloto", label: "Piloto" },
+          { href: "/#como-funciona", label: "Como funciona" },
+          { href: "/#piloto", label: "Preço e piloto" },
         ]}
-        cta={{ href: "/lojas#piloto-form", label: "Quero um piloto" }}
+        cta={{ href: "/#demo", label: "Agende uma demo" }}
       />
       <main id="conteudo" className="flex-1 py-10 sm:py-14">
         <Container className="flex max-w-[1760px]! flex-col gap-8">

@@ -1,23 +1,23 @@
 import { neutral } from "@/design";
 import { ImageResponse } from "next/og";
 
-export const alt = "tone: compre sem dúvida. A tone pesquisa nas lojas e recomenda poucas opções, com o porquê.";
+export const alt =
+  "tone: o tom certo de base na página do produto. A cliente diz qual base já usa e a tone indica o tom da base da loja.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Black and white, like the site and the app.
+// Black and white, like the site. Shades are named, never painted: no swatch or color of skin.
 const { paper: PAPER, surface: SURFACE, sunken: SUNKEN, ink: INK, onInk: ON_INK, graphite: GRAPHITE, rule: RULE } =
   neutral.light;
 
 const WORDMARK = "tone";
-const HEADLINE = ["Compre", "sem dúvida."];
-// The same example the landing page shows, cut to what reads at thumbnail size.
-// A no-break space keeps "R$" with its number.
-const ASK = "Preciso de uma cadeira para trabalhar 8 horas por dia. Até R$ 1.500.";
-const PICK = "Cadeira Apoio Pro";
-const PRICE = "R$ 1.390";
-const LABEL = "Eu escolheria";
-const REASONS = ["O assento sobe até 54 cm", "Apoio lombar com ajuste", "Cabe no seu limite"];
+const HEADLINE = ["O tom certo", "de base."];
+// The same example the home page shows, cut to what reads at thumbnail size. Store, line and anchor are invented.
+const ASK = "Uso a Brisa Matte 220.";
+const PICK = "25N";
+const LINE = "Base Segunda Pele";
+const LABEL = "Seu tom nesta base";
+const REASONS = ["Mais perto da base que ela usa", "Com o mesmo subtom", "Direto para o carrinho"];
 
 /** A static cut of a Google font at one weight, subset to the glyphs it will set. */
 async function loadFont(family: string, weight: number, text: string) {
@@ -39,7 +39,7 @@ function fallback(error: unknown) {
 
 export default async function Image() {
   const displayText = HEADLINE.join("") + WORDMARK + PICK;
-  const sansText = ASK + PRICE + LABEL + REASONS.join("");
+  const sansText = ASK + LINE + LABEL + REASONS.join("");
   const [light, medium, sans, sansMedium] = await Promise.all([
     loadFont("Crimson Pro", 300, displayText).catch(fallback),
     loadFont("Crimson Pro", 500, displayText).catch(fallback),
@@ -129,7 +129,7 @@ export default async function Image() {
               <div style={{ fontSize: 18, color: GRAPHITE }}>{LABEL}</div>
               <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
                 <div style={{ fontFamily: display, fontWeight: 500, fontSize: 40, letterSpacing: "-0.02em" }}>{PICK}</div>
-                <div style={{ fontSize: 22, fontWeight: 500 }}>{PRICE}</div>
+                <div style={{ fontSize: 22, fontWeight: 500 }}>{LINE}</div>
               </div>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 10, paddingTop: 16, borderTop: `1px solid ${SUNKEN}` }}>

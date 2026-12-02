@@ -5,10 +5,12 @@ const nextConfig: NextConfig = {
   turbopack: { root: __dirname },
   // PostHog's API paths end in a slash (/e/, /flags/); a redirect would break them behind the proxy.
   skipTrailingSlashRedirect: true,
-  // Old /marcas links and QR codes land on the page for stores. Since 02/12/2026 tone is only for stores: the chat
-  // (/conversas, /paineis), the app links (/app/...) and the e-mail links (/silenciar) go to the home page.
+  // Since 02/12/2026 tone is only for stores and the home page is the page for stores: the old store page (/lojas, not
+  // /lojas/simulacao), old /marcas links and QR codes, the chat (/conversas, /paineis), the app links (/app/...) and the
+  // e-mail links (/silenciar) go to the home page.
   async redirects() {
     return [
+      { source: "/lojas", destination: "/", permanent: false },
       { source: "/marcas", destination: "/", permanent: false },
       { source: "/conversas/:path*", destination: "/", permanent: false },
       { source: "/paineis/:path*", destination: "/", permanent: false },

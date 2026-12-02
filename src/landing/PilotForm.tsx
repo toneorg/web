@@ -1,5 +1,6 @@
 "use client";
-// The pilot request on /lojas. Fields follow components/field.md on the bench:
+// The demo request on the home page (posted to /api/piloto). The name and the
+// pilot_requested event are kept so the analytics series does not break. Fields follow components/field.md on the bench:
 // white, a 1px rule, 16px radius, 2px ink focus, 2px alert when invalid.
 import { useId, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
@@ -70,7 +71,7 @@ export function PilotForm() {
           </svg>
         </span>
         <p className="display-sm text-ink">Recebemos.</p>
-        <p className="text-body text-graphite">A gente te escreve em até dois dias úteis.</p>
+        <p className="text-body text-graphite">A gente te escreve em até dois dias úteis para marcar a demo.</p>
       </div>
     );
 
@@ -108,11 +109,11 @@ export function PilotForm() {
         <button
           type="submit"
           disabled={state === "sending"}
-          className="press inline-flex min-h-13 items-center justify-center rounded-full bg-accent px-7 text-[1.0625rem] font-medium text-on-accent shadow-glow hover:bg-accent-pressed disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
+          className="press inline-flex min-h-13 items-center justify-center rounded-full bg-accent px-7 text-subheading font-medium text-on-accent shadow-glow hover:bg-accent-pressed disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
         >
-          {state === "sending" ? "Enviando…" : "Quero um piloto"}
+          {state === "sending" ? "Enviando…" : "Agendar demo"}
         </button>
-        <p className="text-small text-graphite">De 30 a 60 dias, sem custo.</p>
+        <p className="text-small text-graphite">Depois da demo, piloto de 30 dias sem custo.</p>
       </div>
       {state === "failed" ? (
         <p role="alert" className="text-ui text-alert">

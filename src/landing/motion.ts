@@ -11,7 +11,7 @@ function prefersReducedMotion() {
 }
 
 /** Whether the element is on screen. Starts false; never true without IntersectionObserver. */
-export function useInView<T extends Element>(ref: RefObject<T | null>, threshold = 0.35) {
+function useInView<T extends Element>(ref: RefObject<T | null>, threshold = 0.35) {
   const [inView, setInView] = useState(false);
   useEffect(() => {
     const element = ref.current;

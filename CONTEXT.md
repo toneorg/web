@@ -1,68 +1,15 @@
-# tone
+# tone (site)
 
-A tone transforma a incerteza de quem compra em uma decisão segura. O app da tone faz isso para a pessoa, em qualquer loja. A tone para lojas faz o mesmo dentro do site do lojista e mostra a ele o que impede a compra.
+Desde 02/12/2026 a tone é o "Sizebay para base": recomenda o tom certo de base na página de produto da loja da marca, a partir da base que a cliente já usa, e o lojista acompanha os resultados num painel. O B2C (chat, painéis, lista de espera) saiu deste site.
 
-## Proposta
+O glossário do produto (Loja, Lojista, Cliente, Linha, Tom, Âncora, Quiz, Recomendação, Grupo de controle, Faixa, Piloto…) mora no `CONTEXT.md` do repositório `toneorg/tone`. Este site usa aqueles termos; se precisar de um novo, proponha lá.
 
-**Decisão segura**:
-A escolha que a pessoa faz sabendo por que aquele produto serve para ela e o que está deixando de lado. É o resultado que a tone promete.
-_Avoid_: melhor produto, compra perfeita
-
-**Recomendação explicada**:
-Uma recomendação que mostra os motivos e os pontos contra cada opção, ligados ao que a pessoa disse. Uma recomendação sem o porquê não é da tone.
-_Avoid_: ranking, sugestão
-
-**Neutralidade**:
-O app da tone não recebe de marcas nem de lojas para recomendar. O dinheiro vem só da tone para lojas.
-_Avoid_: imparcialidade
-
-## Empresa e superfícies
-
-**tone**:
-O nome da empresa e da marca, sempre em minúsculo.
-_Avoid_: Tony, Tone Dragão
-
-**App da tone**:
-O produto da pessoa (web). É nele que ela conversa, compara e decide qualquer compra, em qualquer loja.
-_Avoid_: Dragão, app B2C
-
-**tone para lojas**:
-O produto que roda dentro do e-commerce do lojista. Recomenda só o catálogo daquela loja e entrega o relatório de dúvidas.
-_Avoid_: plugin, widget, Tone Plugin
-
-**Relatório de dúvidas**:
-O que a tone para lojas devolve ao lojista: as dúvidas e objeções das pessoas e as informações que faltam no catálogo, sempre agregadas.
-_Avoid_: dashboard, dados do cliente
-
-**Lembrar de mim**:
-O convite opcional, feito depois do resultado, para a pessoa guardar o contexto dela numa conta tone e usá-lo em outras lojas e no app. A resposta nunca depende disso.
-_Avoid_: login obrigatório, conectar tone
-
-**Me ajuda a escolher**:
-O botão da tone para lojas dentro do site do lojista, assinado com um "por tone" pequeno.
-_Avoid_: Escolha com a tone, chat, assistente
-
-**Lista de espera**:
-Onde a pessoa deixa o e-mail na página principal para receber o convite do app da tone.
-_Avoid_: waitlist, beta
-
-**Piloto**:
-O período gratuito em que a tone para lojas roda numa loja com um grupo de controle, para medir o ganho antes de cobrar.
-_Avoid_: trial, teste grátis
+Termos só deste site:
 
 **Página principal**:
-A home do site (`/`). Fala com a pessoa que compra e tem uma seção "Para lojas" que leva à página para lojas.
+A home (`/`). Vende a tone a marcas de maquiagem com loja própria e termina no pedido de demo. A copy está em `docs/copy/landing.md`.
+_Avoid_: página B2B, página para lojas (`/lojas` agora redireciona para `/`)
 
-**Página para lojas**:
-A landing que vende a tone a lojistas. É uma página separada, e a página principal leva até ela.
-_Avoid_: página B2B
-
-## Pessoas
-
-**Pessoa**:
-Quem está comprando e usa a tone para decidir.
-_Avoid_: usuário, consumidor final, cliente (ambíguo com lojista)
-
-**Lojista**:
-A empresa dona de um e-commerce próprio que contrata a tone. É quem paga.
-_Avoid_: cliente, varejista, parceiro
+**Pedido de demo**:
+O formulário da página principal. Vai para `/api/piloto`, que repassa a entrada ao webhook de leads (`LEADS_WEBHOOK_URL`).
+_Avoid_: lista de espera, cadastro

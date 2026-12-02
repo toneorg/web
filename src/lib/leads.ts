@@ -1,4 +1,4 @@
-// The store's pilot request (/lojas). This server has no database, so each entry is
+// The store's demo request (the form on the home page; the kind stays "pilot"). This server has no database, so each entry is
 // forwarded, from the server, to the URL in LEADS_WEBHOOK_URL (a sheet, an
 // automation). Without it the route answers 503 and the form says so, with the
 // contact e-mail. The waiting list for people ended on 02/12/2026.

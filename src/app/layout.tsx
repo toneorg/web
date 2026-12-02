@@ -19,19 +19,25 @@ const hostGrotesk = Host_Grotesk({
   display: "swap",
 });
 
+const TITLE = "tone: o tom certo de base na página do produto";
+const DESCRIPTION =
+  "A tone recomenda o tom certo de base na página de produto da sua marca, a partir da base que a cliente já usa, e mede o resultado contra um grupo de controle.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL ?? "http://localhost:3000"),
   title: {
-    default: "tone: o tom certo de base",
+    default: TITLE,
     template: "%s | tone",
   },
-  description:
-    "A tone recomenda o tom certo de base na página de produto da sua loja, a partir da base que a cliente já usa.",
+  description: DESCRIPTION,
   openGraph: {
     type: "website",
     locale: "pt_BR",
     siteName: "tone",
+    title: TITLE,
+    description: DESCRIPTION,
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
