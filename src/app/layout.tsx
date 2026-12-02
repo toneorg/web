@@ -22,11 +22,11 @@ const hostGrotesk = Host_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL ?? "http://localhost:3000"),
   title: {
-    default: "tone: compre sem dúvida",
+    default: "tone: o tom certo de base",
     template: "%s | tone",
   },
   description:
-    "A tone pesquisa nas lojas por você e volta com poucas opções, com o porquê de cada uma. Ela não recebe de nenhuma marca para recomendar. Em teste fechado, com lista de espera.",
+    "A tone recomenda o tom certo de base na página de produto da sua loja, a partir da base que a cliente já usa.",
   openGraph: {
     type: "website",
     locale: "pt_BR",
