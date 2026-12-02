@@ -302,7 +302,7 @@
   }
 }
 
-/* A bar that fills to its width as it scrolls into view (the report and the pilot drawings). */
+/* A bar that fills to its width as it scrolls into view (the panel and the control group drawings). */
 @keyframes fill {
   from {
     transform: scaleX(0);
@@ -389,113 +389,4 @@
   background-image:
     radial-gradient(38rem 26rem at 100% 0%, color-mix(in oklab, var(--color-accent) 42%, transparent), transparent 70%),
     radial-gradient(26rem 20rem at 0% 100%, color-mix(in oklab, var(--color-accent-on-ink) 16%, transparent), transparent 70%);
-}
-
-/* A 1px border that runs from coral into the rule: the panel that answers. */
-@utility ring-warm {
-  background: linear-gradient(
-    140deg,
-    var(--color-accent) 0%,
-    color-mix(in oklab, var(--color-accent) 35%, var(--color-accent-soft)) 40%,
-    var(--color-rule) 100%
-  );
-  box-shadow: 0 28px 60px -32px color-mix(in oklab, var(--color-accent) 55%, transparent);
-}
-
-/* Light running along the line between the steps: she is doing the work. 3.2 s a pass. */
-@keyframes travel {
-  from {
-    background-position: -50% 0;
-  }
-  to {
-    background-position: 150% 0;
-  }
-}
-
-@utility line-pulse {
-  background-image: linear-gradient(90deg, transparent, var(--color-accent), transparent);
-  background-size: 30% 100%;
-  background-repeat: no-repeat;
-  animation: travel 3.2s var(--ease-soft) infinite;
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-    background-image: none;
-  }
-}
-
-/* A linked card lifts 2px under the pointer. */
-@utility lift {
-  transition-property: translate, box-shadow;
-  transition-duration: 150ms;
-  transition-timing-function: var(--ease-soft);
-  &:hover {
-    translate: 0 -2px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    &:hover {
-      translate: none;
-    }
-  }
-}
-
-/*
-  A line drawn by the scroll (Converge): stroke-dashoffset from 1 to 0 on a
-  path with pathLength="1", along the view timeline its wrapper names. Without
-  view timelines, or with reduced motion, the line is simply drawn.
-*/
-@keyframes line-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@utility line-draw {
-  stroke-dasharray: 1;
-  @supports (animation-timeline: view()) {
-    stroke-dashoffset: 1;
-    animation: line-draw linear both;
-    animation-timeline: --converge;
-    animation-range: entry calc(10% + var(--i, 0) * 4%) cover 60%;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-}
-
-/*
-  The home page's opening (DESIGN.md: a staged entrance, once, on load): the
-  headline comes first, word by word and a little larger than its resting size,
-  then the lead and the form, then the app rises into the space below it.
-*/
-@keyframes headline-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.25em) scale(1.04);
-    filter: blur(10px);
-  }
-}
-
-@utility headline-in {
-  animation: headline-in 700ms var(--ease-soft) both;
-  animation-delay: calc(120ms + var(--i, 0) * 140ms);
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-}
-
-@keyframes app-in {
-  from {
-    opacity: 0;
-    transform: translateY(56px) scale(0.96);
-    filter: blur(6px);
-  }
-}
-
-@utility app-in {
-  animation: app-in 800ms var(--ease-soft) both;
-  animation-delay: 1050ms;
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
 }

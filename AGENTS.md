@@ -21,4 +21,4 @@ O design mora neste repo; mude aqui. The interface follows the tone design syste
 
 Checked on 2026-11-15 against v0.1.0. When you touch one of these, bring it to the reference and delete the line.
 
-- The landing pages (`src/landing`, `src/app/page.tsx`, `src/app/lojas`) still write display text sizes as arbitrary values (`text-[1.5rem]`, `text-[1.0625rem]`). Use the type tokens when you touch them.
+- The simulation (`src/landing/simulacao`) still writes display text sizes as arbitrary values (`text-[1.5rem]`, `text-[1.0625rem]`). Use the type tokens when you touch it (toneorg/tone#34). The home page, the nav, the footer and the form already use them.

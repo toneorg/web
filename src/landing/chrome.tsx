@@ -9,13 +9,11 @@ type NavLink = { href: string; label: string };
 export function LandingNav({
   links,
   cta,
-  secondary,
   suffix,
 }: {
   links: NavLink[];
   cta: NavLink;
-  secondary?: NavLink;
-  /** A word after the logo, for the store page ("para lojas"). */
+  /** A word after the logo, for a page that is not the home ("simulação"). */
   suffix?: string;
 }) {
   return (
@@ -27,7 +25,7 @@ export function LandingNav({
           className="inline-flex shrink-0 items-baseline gap-2 rounded-tag focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
         >
           <ToneWordmark className="h-6 w-auto" />
-          {suffix ? <span className="font-display text-[1.25rem] leading-none text-graphite italic">{suffix}</span> : null}
+          {suffix ? <span className="font-display text-subheading leading-none font-normal text-graphite italic">{suffix}</span> : null}
         </Link>
         <nav aria-label="Seções" className="hidden flex-1 items-center gap-1 md:flex">
           {links.map((link) => (
@@ -40,14 +38,7 @@ export function LandingNav({
             </Link>
           ))}
         </nav>
-        <div className="ms-auto flex items-center gap-1.5 md:ms-0">
-          {secondary ? (
-            <span className="hidden sm:contents">
-              <ButtonLink href={secondary.href} tone="ghost">
-                {secondary.label}
-              </ButtonLink>
-            </span>
-          ) : null}
+        <div className="ms-auto md:ms-0">
           <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
         </div>
       </Container>
@@ -61,15 +52,9 @@ export function LandingFooter() {
       <Container className="flex flex-col gap-8 py-12 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-col gap-3">
           <ToneWordmark className="h-7 w-auto self-start" />
-          <p className="max-w-xs text-small text-graphite">Compre sem dúvida.</p>
+          <p className="max-w-xs text-small text-graphite">O tom certo de base, na página do produto.</p>
         </div>
         <nav aria-label="Rodapé" className="flex flex-wrap items-center gap-x-6 gap-y-1 text-small text-graphite">
-          <Link href="/" className="min-h-11 content-center underline-offset-4 hover:text-ink hover:underline">
-            Para você
-          </Link>
-          <Link href="/lojas" className="min-h-11 content-center underline-offset-4 hover:text-ink hover:underline">
-            Para lojas
-          </Link>
           <Link href="/privacidade" className="min-h-11 content-center underline-offset-4 hover:text-ink hover:underline">
             Privacidade
           </Link>
