@@ -22,23 +22,23 @@ export function LandingNav({
         <Link
           href="/"
           aria-label="tone, página inicial"
-          className="inline-flex shrink-0 items-baseline gap-2 rounded-tag focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-tag focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
         >
           <ToneWordmark className="h-6 w-auto" />
           {suffix ? <span className="font-display text-subheading leading-none font-normal text-graphite italic">{suffix}</span> : null}
         </Link>
-        <nav aria-label="Seções" className="hidden flex-1 items-center gap-1 md:flex">
+        <nav aria-label="Seções" className="hidden flex-1 items-center gap-1 lg:flex">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="inline-flex min-h-11 items-center rounded-full px-3.5 text-ui text-graphite transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              className="inline-flex min-h-11 items-center rounded-full px-3.5 text-ui whitespace-nowrap text-graphite transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
               {link.label}
             </Link>
           ))}
         </nav>
-        <div className="ms-auto md:ms-0">
+        <div className="ms-auto lg:ms-0">
           <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
         </div>
       </Container>
@@ -48,7 +48,7 @@ export function LandingNav({
 
 export function LandingFooter() {
   return (
-    <footer className="border-t border-rule">
+    <footer className="border-t border-rule bg-paper">
       <Container className="flex flex-col gap-8 py-12 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-col gap-3">
           <ToneWordmark className="h-7 w-auto self-start" />

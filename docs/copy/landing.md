@@ -24,6 +24,7 @@ tone · Como funciona · Painel · Preço e piloto · Perguntas · **Agende uma 
 - Título: **O tom certo de base, na página do produto.**
 - Texto: A cliente diz qual base já usa, de qualquer marca, e a tone indica o tom da sua. Ela adiciona ao carrinho ali mesmo, e você vê o resultado medido contra um grupo de controle.
 - Botões: **Agende uma demo** · Experimente numa loja (`/demo`)
+- Fatos, com o visto coral: Piloto de 30 dias sem custo · Shopify ou qualquer plataforma · Sem foto e sem câmera
 - Demonstração (animada, loja fictícia): página da Base Segunda Pele na LUME, seletor "Escolha o tom" e o botão **Descubra seu tom**. A janela (*por tone*) pergunta *Qual base você já usa e gosta?* → Brisa Matte 220. Resposta: **Seu tom nesta base: 25N** · Confiança alta. Mais perto da sua Brisa Matte 220, com o mesmo subtom neutro. *Também pode servir: 20N, se você prefere mais claro.* [Adicionar 25N ao carrinho] → 25N no carrinho.
 
 ### O problema
@@ -41,6 +42,8 @@ tone · Como funciona · Painel · Preço e piloto · Perguntas · **Agende uma 
 2. **A tone indica o tom da sua base.** O tom daquela linha, com o porquê em uma frase e até duas alternativas. Quando nenhum tom serve, a tone diz isso em vez de empurrar um.
 3. **Ela compra no tom certo.** O tom indicado vai para o carrinho sem ela sair da página. Nas outras bases da sua loja, o tom dela já aparece ao lado do produto.
 
+Cada passo traz o pedaço da janela em que ele acontece (mesma loja fictícia da abertura): 1. *Qual base você já usa e gosta?* com a busca "Brisa Ma" e as sugestões Brisa Matte 220, Brisa Matte 230, Brisa Sérum 220, e "Não achei a minha · Não uso base". 2. *Seu tom na Segunda Pele* **25N** · Confiança alta, o porquê e "Também pode servir: 20N". 3. A página da Base Segunda Pele com "Seu tom nesta base: 25N", "25N no carrinho" e "Também na Base Sérum: 25N".
+
 Instalação:
 - **App na Shopify ou script em qualquer loja.** Na Shopify, um app. Nas outras plataformas, um script que o time tone instala.
 - **Catálogo e cor de cada tom por nossa conta.** O time tone importa as suas bases e define a cor, a profundidade e o subtom de cada tom.
@@ -52,11 +55,12 @@ Instalação:
 - **Resultados.** Conversão e receita por visitante: quem pode ver a tone contra o grupo de controle, com intervalo de confiança.
 - **Tons mais recomendados.** Por linha, com os tons que ela pediu quando estavam sem estoque.
 - **De onde vêm suas clientes.** As marcas e linhas que elas mais citam como a base que já usam.
+- O desenho fica numa janela do painel: LUME · Painel da loja, com as abas Resultados (ativa), Tons e âncoras, Aparência e instalação.
 - Legenda: Ilustração com marcas e tons fictícios, sem dados reais.
 
 ### Medição (`#medicao`)
 - Selo: Grupo de controle
-- Título: **O resultado é medido, não presumido.**
+- Título: **A diferença da tone, em números da sua loja.**
 - Texto: Uma parte fixa dos visitantes da loja não vê o botão. Comparamos a conversão e a receita por visitante de quem pode ver a tone com esse grupo, com intervalo de confiança. Não contamos como nossa toda venda de quem tocou no botão.
 - Desenho: Receita por visitante. Grupo de controle (não vê a tone) · Com a tone (pode ver o botão). A diferença entre as duas barras é o resultado que conta. Ilustração, não resultado.
 
@@ -71,6 +75,7 @@ Instalação:
   - Conta uma recomendação quando ela vê o tom indicado.
   - Recarregar a página no mesmo dia não conta de novo.
   - Os valores das faixas, a gente mostra na demo.
+  - Botão: Ver os valores na demo (leva ao formulário)
 
 ### Perguntas (`#perguntas`)
 - **A tone pede foto ou selfie?** Não. Nem foto, nem câmera, nem escala de cor de pele. A tone parte da base que a cliente já usa ou de perguntas em palavras.
