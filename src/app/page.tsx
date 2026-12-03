@@ -137,8 +137,8 @@ export default function Home() {
                 <ButtonLink href="#demo" size="lg">
                   Agende uma demo
                 </ButtonLink>
-                <ButtonLink href="#como-funciona" tone="outline" size="lg">
-                  Como funciona
+                <ButtonLink href="/demo" tone="outline" size="lg">
+                  Experimente numa loja
                 </ButtonLink>
               </div>
             </div>
