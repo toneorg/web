@@ -24,7 +24,7 @@ describe("página de privacidade", () => {
 
   it("marks what still depends on the legal review", () => {
     expect(text).toContain("Em revisão jurídica");
-    expect((text.match(/Em revisão/g) ?? []).length).toBeGreaterThanOrEqual(3);
+    expect((html.match(/>Em revisão<\/span>/g) ?? []).length).toBe(3);
   });
 
   it("leaves the consumer app behind", () => {

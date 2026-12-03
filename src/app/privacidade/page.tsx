@@ -41,7 +41,13 @@ const contact = CONTACT_EMAIL ? (
     {CONTACT_EMAIL}
   </a>
 ) : (
-  <>o e-mail de contato da loja</>
+  // No contact e-mail set: the form on the home page reaches the tone team.
+  <>
+    o{" "}
+    <Link href="/#demo" className="font-medium text-ink underline underline-offset-4 hover:no-underline">
+      formulário da página inicial
+    </Link>
+  </>
 );
 
 const SECTIONS: Section[] = [
@@ -228,7 +234,7 @@ const SECTIONS: Section[] = [
         <Item title="Se você pediu uma demo">
           O seu nome, e-mail, o site e a plataforma da loja, a faixa de visitas por mês e, se você informou, o seu WhatsApp.
           O site não guarda uma cópia: o pedido segue direto para a ferramenta onde a equipe da tone lê os pedidos, e é usado
-          só para responder a você. Para apagar, escreva para {contact}.
+          só para responder a você. Para apagar, fale com a tone: {contact}.
         </Item>
         <Item title="Como o site é usado">
           Contamos as visitas com o Vercel Analytics, que não usa cookies, e usamos o PostHog para saber quais partes do site
