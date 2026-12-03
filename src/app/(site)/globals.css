@@ -5,13 +5,14 @@
   the press utility. Its rules, with the contrast limits of each color pair,
   are in src/design/DESIGN.md. Nothing here writes a color by hand.
 */
-@import "../design/theme.css";
+@import "../../design/theme.css";
 
 /* Tailwind reads every file in the project for class names. The docs name
    utilities in prose (`rounded-tile`, "shadow"), so they are left out. */
-@source not "../../*.md";
-@source not "../../docs";
-@source not "../design";
+@source not "../../../*.md";
+@source not "../../../docs";
+@source not "../../design";
+@source not "../../../public";
 
 @layer base {
   :root {

@@ -1,0 +1,201 @@
+/*
+  The home page's palette and page CSS, after the tasteskill kit (public/assets, copied unchanged).
+  The :root block is what `start.mjs brand` printed for tone's own colours (paper, ink and coral) with the
+  dealt pairing (host: Host Grotesk + JetBrains Mono); keep it as printed. Everything under it sits inside a
+  visual (the drawings of the store, the Widget and the panel) or is a recipe's own page CSS (the app frame,
+  the card group's panel height), as the kit's references allow. No colour of skin anywhere: a shade is a name.
+*/
+:root {
+  --p-bg: #f6f5f3; --p-surface: #ecebe7; --p-ink: #292420; --p-muted: #6a6662;
+  --p-accent: #c54c3a; --p-accent-ink: #ffffff; --p-action: #c54c3a; --p-action-ink: #ffffff;
+  --p-inv-bg: #292420; --p-inv-surface: #35302c; --p-inv-ink: #f6f5f3; --p-inv-muted: #a19e9b;
+  --p-inv-accent: #c54c3a; --p-inv-accent-ink: #ffffff; --p-inv-action: #c54c3a; --p-inv-action-ink: #ffffff;
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+
+/* the client's own wordmark in the nav and the footer, in the ink */
+.tone-logo { display: block; height: 26px; width: auto; fill: currentColor; }
+
+/* ---------------------------------------------------------------- the hero (collage) */
+.hero__proof { font-size: var(--t-small); color: var(--muted); }
+.hero__art {
+  background:
+    radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
+    radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
+    var(--ground-bg);
+}
+.hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
+.hero__art .tw-pdp { padding-right: var(--ly-cut-room); }
+@media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
+
+/* ---------------------------------------------------------------- the drawings: the store and the Widget */
+.tw-win, .tw-shot, .tw-note, .tw-results, .tw-look {
+  --fx-bg: #ffffff; --fx-surface: #f4f3f1; --fx-ink: #292420; --fx-muted: #6a6662; --fx-accent: #a8432f;
+  background: var(--u-bg); color: var(--u-ink); border-radius: var(--u-r);
+  font: 400 14px/1.4 var(--font-text); text-align: left;
+  box-shadow: 0 0 0 1px var(--u-border), var(--u-shadow);
+}
+.tw-win, .tw-shot, .tw-results { overflow: hidden; }
+.tw-bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--u-line); font-size: 13px; color: var(--u-muted); }
+.tw-dots { display: flex; gap: 6px; }
+.tw-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--u-fill-3); }
+.tw-by { font-size: 13px; color: var(--u-muted); }
+.tw-chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 99px; font-size: 13px; font-weight: 500; background: var(--u-tint); color: var(--u-accent-text); white-space: nowrap; }
+.tw-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.tw-chip--muted { background: var(--u-fill-2); color: var(--u-text-2); }
+
+/* the product page */
+.tw-pdp { display: grid; gap: 10px; align-content: start; padding: 24px; }
+.tw-crumb, .tw-meta, .tw-label { margin: 0; font-size: 13px; color: var(--u-muted); }
+.tw-title { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
+.tw-label { margin-top: 8px; color: var(--u-text-2); font-weight: 500; }
+.tw-shades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 360px; }
+.tw-shades span { display: grid; place-items: center; height: 36px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--u-line-2); font: 500 13px/1 var(--font-mono); }
+.tw-shades span.is-on { box-shadow: inset 0 0 0 2px var(--u-ink); }
+.tw-find, .tw-buy, .tw-cart { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; max-width: 360px; border-radius: 8px; font-size: 14px; font-weight: 500; }
+.tw-find { margin-top: 6px; box-shadow: inset 0 0 0 1.5px var(--u-accent); color: var(--u-accent-text); }
+.tw-buy { background: var(--u-ink); color: var(--u-bg); }
+.tw-cart { margin-top: 6px; background: var(--u-tint); color: var(--u-accent-text); }
+.tw-cart i { font-style: normal; }
+.tw-badge, .tw-also { margin: 0; font-size: 14px; color: var(--u-text-2); }
+.tw-badge { justify-self: start; padding: 6px 10px; border-radius: 8px; background: var(--u-tint); color: var(--u-accent-text); }
+.tw-badge b, .tw-also b { font-weight: 600; color: var(--u-ink); }
+
+/* the Widget's window */
+.tw-widget { display: grid; gap: 12px; align-content: start; padding: 24px; }
+.tw-widget__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 500; }
+.tw-q { margin: 4px 0 0; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+.tw-input { display: flex; align-items: center; height: 44px; padding: 0 14px; border-radius: 10px; box-shadow: inset 0 0 0 2px var(--u-ink); font-size: 15px; }
+.tw-input i { width: 1.5px; height: 18px; margin-left: 2px; background: var(--u-ink); }
+.tw-list { display: grid; margin: 0; padding: 0; list-style: none; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--u-line-2); overflow: hidden; }
+.tw-list li { display: grid; gap: 2px; padding: 10px 14px; border-top: 1px solid var(--u-line); }
+.tw-list li:first-child { border-top: 0; }
+.tw-list li.is-on { background: var(--u-fill-2); }
+.tw-list b { font-weight: 500; }
+.tw-list span, .tw-links { font-size: 13px; color: var(--u-muted); }
+.tw-links { margin: 0; text-decoration: underline; text-underline-offset: 3px; }
+.tw-shade { margin: 4px 0 0; font: 500 56px/1 var(--font-display); letter-spacing: -0.03em; }
+.tw-chip { justify-self: start; }
+.tw-why, .tw-alt { margin: 0; font-size: 15px; color: var(--u-text-2); }
+.tw-alt b { color: var(--u-ink); font-weight: 600; }
+
+/* the answer card in the hero: its lines arrive one by one (layout.js, data-ly-steps) */
+.tw-note { padding: 14px 16px; }
+.tw-note__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 6px; }
+.tw-note__row b { font-weight: 600; }
+.tw-note__line { display: flex; align-items: center; gap: 10px; margin: 0; padding: 7px 0; font-size: 13px; color: var(--u-text-2); border-top: 1px solid var(--u-line); }
+.tw-note__line i { display: grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--u-tint); color: var(--u-accent-text); font: 700 12px/1 var(--font-text); }
+.tw-note__line b { font-weight: 500; color: var(--u-ink); }
+
+/* the step pictures of #como-funciona: the drawing fills the moment's frame (4:3, like its photographs) */
+[data-moment="pinned-chapters"] .mo-pc__visual { background: var(--ground-bg); }
+[data-moment="pinned-chapters"] .tw-shot { position: absolute; left: var(--s-7); right: var(--s-7); top: var(--s-7); }
+[data-moment="pinned-chapters"] .mo-pc__visual { position: relative; aspect-ratio: 4 / 3; }
+[data-moment="pinned-chapters"]:not(.is-live) .mo-pc__visual { max-height: 30svh; }
+@media (max-width: 639px) {
+  [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__visual { aspect-ratio: 16 / 9; max-height: 26svh; }
+  [data-moment="pinned-chapters"] .tw-shot { left: var(--s-4); right: var(--s-4); top: var(--s-4); }
+}
+
+/* ---------------------------------------------------------------- #painel: the app frame (sections-library.md) */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app .ui-win__side { display: none; }
+  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
+/* the open line, drawn in the panel's own words */
+.tw-line { display: grid; gap: 16px; align-content: start; padding: 24px 28px; font: 400 14px/1.4 var(--font-text); color: var(--u-ink); }
+.tw-line__head { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+.tw-line__title { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+.tw-line__meta, .tw-line__sub { margin: 4px 0 0; font-size: 13px; color: var(--u-muted); }
+.tw-line__sub { margin-top: 8px; font-weight: 500; color: var(--u-text-2); }
+.tw-tabs { display: flex; gap: 4px; font-size: 13px; }
+.tw-tabs span { padding: 5px 12px; border-radius: 99px; color: var(--u-muted); }
+.tw-tabs span.is-on { background: var(--u-fill-2); color: var(--u-ink); font-weight: 500; }
+.tw-bars { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.tw-bars li { display: grid; grid-template-columns: 44px minmax(0, 1fr) 150px; align-items: center; gap: 14px; font-size: 13px; }
+.tw-bars b { font: 500 13px/1 var(--font-mono); }
+.tw-bars__track { height: 10px; border-radius: 99px; background: var(--u-fill-2); overflow: hidden; }
+.tw-bars__track i { display: block; height: 100%; border-radius: inherit; background: var(--u-ink); }
+.tw-ok { color: var(--u-muted); }
+.tw-flag { color: var(--u-accent-text); font-weight: 500; }
+.tw-anchors { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tw-anchors li { padding: 6px 12px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--u-line-2); font-size: 13px; }
+@media (max-width: 639px) { .tw-line { padding: 20px; } .tw-line__sub, .tw-anchors { display: none; } .tw-bars li { grid-template-columns: 40px minmax(0, 1fr); } .tw-bars li > span:last-child { display: none; } }
+
+/* ---------------------------------------------------------------- #problema: the statement */
+.statement .wrap { gap: var(--s-7); }
+.statement__foot { align-items: start; }
+
+/* ---------------------------------------------------------------- #medicao: the results card on the lit ground */
+.tw-frame { background: var(--ground-bg); border-color: transparent; }
+.tw-results { --w: 560px; }
+.tw-results__body { display: grid; gap: 16px; padding: 24px; }
+.tw-results__title { margin: 0; font-size: 18px; font-weight: 500; }
+.tw-results__meta { margin: -10px 0 4px; font-size: 13px; color: var(--u-muted); }
+.tw-compare { display: grid; gap: 18px; }
+.tw-compare > div { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 14px; }
+.tw-compare small { font-size: 13px; color: var(--u-muted); }
+.tw-compare__bar { position: relative; grid-column: 1 / -1; height: 28px; border-radius: 8px; background: var(--u-fill-2); }
+.tw-compare__bar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--u-fill-3); }
+.tw-compare__bar.is-tone i { background: var(--u-accent); }
+.tw-compare__bar em { position: absolute; top: 50%; height: 2px; background: var(--u-ink); }
+.tw-compare__bar em::before, .tw-compare__bar em::after { content: ""; position: absolute; top: -6px; width: 2px; height: 14px; background: var(--u-ink); }
+.tw-compare__bar em::before { left: 0; } .tw-compare__bar em::after { right: 0; }
+.tw-results__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--u-line); font-size: 14px; }
+
+/* ---------------------------------------------------------------- #instalacao: three open cards */
+.setup-cards .panel { --p-h: 300px; }
+.setup-cards > .card { grid-column: 1 / -1; }
+@media (min-width: 1024px) { .setup-cards > .card { grid-column: auto / span 4; } }
+.setup-cards .ui-checks { --fit-max: 340px; }
+.setup-cards .stage > .at-rise { --ay: 40px; }
+.setup-cards .stage > .at-rise.fit { --ax: 32px; }   /* .fit keeps --ax on both sides: centred */
+.tw-look { --fit-max: 300px; --ay: 40px; display: grid; gap: 14px; padding: 20px; }
+.tw-look__rows { display: grid; }
+.tw-look__rows p { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 10px 0; border-top: 1px solid var(--u-line); font-size: 13px; color: var(--u-muted); }
+.tw-look__rows p:first-child { border-top: 0; }
+.tw-look__rows b { font-weight: 500; color: var(--u-ink); }
+.tw-look__button { display: grid; place-items: center; height: 44px; border-radius: 8px; box-shadow: inset 0 0 0 1.5px var(--u-accent); color: var(--u-accent-text); font-size: 14px; font-weight: 500; }
+.tw-look .tw-by { justify-self: center; margin-top: -6px; }
+@media (max-width: 639px) { .setup-cards .panel { --p-h: 200px; } }
+
+/* ---------------------------------------------------------------- #demo: the form on the surface */
+.demo-form { padding: var(--s-7); border-radius: var(--r-lg); background: var(--g-alt, var(--p-surface)); }
+@media (max-width: 639px) { .demo-form { padding: var(--s-5); } }
+
+/* the close's word: Host Grotesk's ascenders stand taller than the kit's .86 line box */
+.close__word { line-height: 1.08; }
+
+/* the platforms the demo form asks about, with their real marks */
+.demo-platforms { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+.demo-platforms li { display: flex; align-items: center; gap: var(--s-4); }
+.demo-platforms .ic { width: 56px; object-fit: contain; object-position: left center; }
+.card--plan > .ic { color: var(--accent); }
+
+/* a phone: the wordmark steps down with the screen, as the kit's name does, so the bar's button and the menu fit 320 */
+@media (max-width: 639px) { .nav__logo .tone-logo { height: clamp(17px, 5vw, 22px); } }
+
+/* screens where stacking makes a section taller than the desktop count (layout-check, neighbour):
+   the price cards take two phone screens, the setup cards two tablet screens */
+@media (max-width: 639px) { #piloto { --hm: 2; } }
+@media (min-width: 640px) and (max-width: 1023px) { #instalacao { --h: 2; } }

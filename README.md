@@ -1,6 +1,6 @@
 # tone: site (heytone.app)
 
-Next.js 16 + Tailwind 4, in Portuguese. Since 02/12/2026 tone is the "Sizebay para base" and this site sells it to beauty brands: the home page explains it and takes demo requests. Everything is black and white, the neutral bench of the design system. What tone is and the words to use: [`CONTEXT.md`](CONTEXT.md) (the product glossary lives in `toneorg/tone`). The copy of the home page: [`docs/copy/landing.md`](docs/copy/landing.md).
+Next.js 16 + Tailwind 4, in Portuguese. Since 02/12/2026 tone is the "Sizebay para base" and this site sells it to beauty brands: the home page explains it and takes demo requests. The home page is built on the tasteskill kit (paper, ink and coral); `/demo` and `/privacidade` keep the design system in `src/design`. What tone is and the words to use: [`CONTEXT.md`](CONTEXT.md) (the product glossary lives in `toneorg/tone`). The copy of the home page: [`docs/copy/landing.md`](docs/copy/landing.md).
 
 | Route | What it is |
 |---|---|
@@ -12,13 +12,16 @@ Next.js 16 + Tailwind 4, in Portuguese. Since 02/12/2026 tone is the "Sizebay pa
 
 What is measured and how to read it: [`docs/analytics.md`](docs/analytics.md).
 
-## Public pages (`src/landing`)
+## Public pages
 
-- The opening demo (`ShadeDemo`) plays the product's steps when it scrolls into view and stops off screen; the server renders the last step, so without script or with reduced motion it is simply complete. The opening enters once on load (`rise`); nothing else fades in or moves on scroll. Each step of "Como funciona" shows the piece of the Widget it happens in (`HowSteps`), and the panel drawing sits in its own window (`StorePanel`).
-- No skin-tone scale, swatch of skin or face anywhere: a shade is shown by its name. Stores, lines and brands in the examples are invented, and the panel drawing says it has no real data.
-- The demo request posts to `/api/piloto` (`src/lib/leads.ts`), which validates and forwards each entry from the server to `LEADS_WEBHOOK_URL`. This site keeps no copy. Without the variable it answers 503 and the form shows the contact e-mail.
-- Analytics: page views, `pilot_requested` (platform and traffic band only), `pilot_failed`. Never the e-mail or the name.
-- Basic SEO: root metadata and the link preview (`src/app/layout.tsx`, `opengraph-image.tsx`), `robots.ts` and `sitemap.ts` (they need `NEXT_PUBLIC_SITE_URL` or the Vercel production URL).
+Two root layouts, as route groups: `src/app/(home)` is the home page, `src/app/(site)` holds `/demo` and `/privacidade` with Tailwind and `src/design`. Going from one to the other is a full page load.
+
+- The home page (`src/app/(home)`) is drawn with the tasteskill kit, copied unchanged into `public/assets` (`system.css`/`system.js`, `motion`, `layout`, `ui`, `moments`, `diagrams`, `icons`) and loaded as plain files. Never edit those files: the page's own colours, the drawings of the store, the Widget and the panel, and the recipes' page CSS live in `public/landing.css`. The kit's scripts load after hydration, one after the other (`src/landing/KitScripts.tsx`), so React never sees the DOM they change.
+- The server renders every step of every drawing; without script or with reduced motion the page is simply complete. The hero enters once on load, "Como funciona" holds its three steps while it scrolls (pinned-chapters) and the statement "Base é difícil de comprar online" is set in moving type (liquid-type). Nothing else moves on scroll.
+- No skin-tone scale, swatch of skin or face anywhere: a shade is shown by its name. Stores, lines and brands in the drawings (LUME, Brisa, Aurora, Sol) are invented, and the footer says so.
+- The demo request is the kit's form, posted by `system.js` as form data to `/api/piloto` (`src/lib/leads.ts` reads JSON or form data), which validates and forwards each entry from the server to `LEADS_WEBHOOK_URL`. This site keeps no copy. Without the variable it answers 503 and the form shows the contact e-mail.
+- Analytics: page views, `pilot_requested` (platform and traffic band only), `pilot_failed`, read from the form's status line (`KitScripts.tsx`). Never the e-mail or the name. Vercel Analytics and Speed Insights load only on Vercel.
+- Basic SEO: the home page's metadata and share image (`src/app/(home)/layout.tsx`, `public/share.jpg`), the other pages' (`src/app/(site)/layout.tsx`, `opengraph-image.tsx`), `robots.ts` and `sitemap.ts` (they need `NEXT_PUBLIC_SITE_URL` or the Vercel production URL).
 
 ## Run
 

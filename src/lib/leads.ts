@@ -22,11 +22,22 @@ export const PilotRequest = z.object({
 
 type Kind = "pilot";
 
+/**
+ * JSON, or the form itself: the home page's form is sent by the kit's system.js as multipart form data. An
+ * empty optional field arrives as "" in a form and counts as not given.
+ */
+async function readBody(request: Request): Promise<unknown> {
+  const type = request.headers.get("content-type") ?? "";
+  if (!type.includes("multipart/form-data") && !type.includes("application/x-www-form-urlencoded")) return request.json();
+  const form = await request.formData();
+  return Object.fromEntries([...form.entries()].filter(([, value]) => typeof value === "string" && value.trim() !== ""));
+}
+
 /** Validates the body and forwards it. Returns the response the route sends. */
 export async function receive(kind: Kind, request: Request): Promise<Response> {
   let body: unknown;
   try {
-    body = await request.json();
+    body = await readBody(request);
   } catch {
     return Response.json({ error: "invalid_body" }, { status: 400 });
   }

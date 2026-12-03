@@ -2,7 +2,7 @@
 // store, for how long, the control group, deletion, and what still waits for the lawyer.
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import Privacy from "../src/app/privacidade/page";
+import Privacy from "../src/app/(site)/privacidade/page";
 
 const html = renderToStaticMarkup(<Privacy />);
 const text = html.replace(/<[^>]+>/g, " ");

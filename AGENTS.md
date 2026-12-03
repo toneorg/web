@@ -10,6 +10,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Design system
 
+The home page (`src/app/(home)`, `public/landing.css`) is the exception: it is built on the tasteskill kit in `public/assets`, copied unchanged (never edit it), with tone's paper, ink and coral in the `:root` block of `public/landing.css`. Everything below is for the other pages (`src/app/(site)`).
+
 O design mora neste repo; mude aqui. The interface follows the tone design system, kept as a local copy in `src/design/` (it is no longer a package).
 
 - Before creating or changing any interface, read `src/design/DESIGN.md`, then the sheet of the component you are touching in `src/design/components/`. Both are in Portuguese.
