@@ -1,6 +1,6 @@
 # Copy da página principal
 
-Fonte da copy de `/` (a home B2B, toneorg/tone#33). Desde 02/12/2026 a tone é o "Sizebay para base": a home fala com marcas de maquiagem com loja própria. `/lojas` redireciona para `/`; `/lojas/simulacao` é refeita em toneorg/tone#34.
+Fonte da copy de `/` (a home B2B, toneorg/tone#33). Desde 02/12/2026 a tone é o "Sizebay para base": a home fala com marcas de maquiagem com loja própria. `/lojas` redireciona para `/`; `/lojas/simulacao` virou `/demo`, a loja fictícia com a tone de verdade (toneorg/tone#34).
 
 O vocabulário segue `CONTEXT.md` do `toneorg/tone` (Loja, Lojista, Cliente, Linha, Tom, Âncora, Quiz, Recomendação, Grupo de controle, Faixa, Piloto). Na página, os termos vão em minúscula ("grupo de controle", "faixa", "piloto").
 
@@ -23,7 +23,7 @@ tone · Como funciona · Painel · Preço e piloto · Perguntas · **Agende uma 
 - Selo: Para marcas de maquiagem com loja própria
 - Título: **O tom certo de base, na página do produto.**
 - Texto: A cliente diz qual base já usa, de qualquer marca, e a tone indica o tom da sua. Ela adiciona ao carrinho ali mesmo, e você vê o resultado medido contra um grupo de controle.
-- Botões: **Agende uma demo** · Como funciona
+- Botões: **Agende uma demo** · Experimente numa loja (`/demo`)
 - Demonstração (animada, loja fictícia): página da Base Segunda Pele na LUME, seletor "Escolha o tom" e o botão **Descubra seu tom**. A janela (*por tone*) pergunta *Qual base você já usa e gosta?* → Brisa Matte 220. Resposta: **Seu tom nesta base: 25N** · Confiança alta. Mais perto da sua Brisa Matte 220, com o mesmo subtom neutro. *Também pode servir: 20N, se você prefere mais claro.* [Adicionar 25N ao carrinho] → 25N no carrinho.
 
 ### O problema

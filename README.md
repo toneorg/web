@@ -5,8 +5,9 @@ Next.js 16 + Tailwind 4, in Portuguese. Since 02/12/2026 tone is the "Sizebay pa
 | Route | What it is |
 |---|---|
 | `/` | The home page for brands: the problem, how it works (anchor or word quiz → shade → cart), what the store sees, measurement with a control group, pricing by tier and the 30-day pilot, FAQ, the demo request |
-| `/lojas/simulacao` | A walk through tone inside an invented beauty store (noindex; rebuilt in toneorg/tone#34) |
+| `/demo` | An invented beauty store ("Olmé") running tone's real production loader and Widget against the `demo` store, with a simulated Shopify cart (`/demo/cart.js`, `/demo/cart/add.js`, `/demo/cart/update.js`) and a side panel showing what tone wrote to the cart (`src/demo`, toneorg/tone#34). Works only on heytone.app and www.heytone.app: the API accepts the store's domains only |
 | `/privacidade` | Plain-language data note |
+| `/lojas/simulacao` | Redirects to `/demo` |
 | `/lojas`, `/marcas`, `/conversas`, `/paineis`, `/app/*`, `/silenciar` | Redirect to `/` (`next.config.ts`) |
 
 What is measured and how to read it: [`docs/analytics.md`](docs/analytics.md).
