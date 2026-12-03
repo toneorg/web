@@ -1,7 +1,18 @@
 // A loja fictícia de /demo: o carrinho simulado responde ao loader da tone como a Ajax API da Shopify, e
 // o catálogo bate com os ids da Loja `demo` no banco (`pnpm loja-demo --catalogo`, toneorg/tone#34).
+import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
-import { adicionar, atualizar, comoJson, gravarCarrinho, lerCarrinho, novoCarrinho } from "@/demo/carrinho";
+import { GET } from "@/app/demo/cart.js/route";
+import { POST } from "@/app/demo/cart/update.js/route";
+import {
+  adicionar,
+  atualizar,
+  COOKIE_CARRINHO,
+  comoJson,
+  gravarCarrinho,
+  lerCarrinho,
+  novoCarrinho,
+} from "@/demo/carrinho";
 import { PRODUTOS, varianteDaDemo } from "@/demo/catalogo";
 
 const REC = "6f1c1f43-2a7e-4c55-9c1b-2d6a8a0b7c11";
@@ -68,5 +79,22 @@ describe("carrinho simulado", () => {
     const c = atualizar(novoCarrinho(), { attributes: { _tone_vid: "v", n: 1, grande: "x".repeat(500) } }).carrinho;
     expect(c.attributes).toEqual({ _tone_vid: "v" });
     expect(atualizar(c, { attributes: { _tone_vid: "" } }).carrinho.attributes).toEqual({});
+  });
+});
+
+describe("rotas do carrinho", () => {
+  const pedido = (metodo: "GET" | "POST", corpo?: unknown) =>
+    new NextRequest(`https://heytone.app/demo/${metodo === "GET" ? "cart.js" : "cart/update.js"}`, {
+      method: metodo,
+      body: corpo ? JSON.stringify(corpo) : undefined,
+    });
+
+  it("leitura sem cookie não cria carrinho; o POST que muda grava os dois cookies", async () => {
+    const leitura = await GET(pedido("GET"));
+    expect(leitura.headers.getSetCookie()).toEqual([]);
+    const escrita = await POST(pedido("POST", { attributes: { _tone_vid: "visitante-1" } }));
+    const cookies = escrita.headers.getSetCookie();
+    expect(cookies.some((c) => c.startsWith(`${COOKIE_CARRINHO}=`) && /HttpOnly/i.test(c))).toBe(true);
+    expect(cookies.some((c) => c.startsWith("cart=") && !/HttpOnly/i.test(c))).toBe(true);
   });
 });
