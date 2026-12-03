@@ -199,7 +199,7 @@ export const PLATFORM_HUB = {
     { label: "Shopify", icon: "shopify" },
     { label: "VTEX", icon: "si:vtex" },
     { label: "WooCommerce", icon: "woocommerce" },
-    { label: "Nuvemshop", icon: "text:N" },
+    { label: "Nuvemshop", icon: "ui:store" },
     { label: "Outras lojas", icon: "ui:code" },
   ],
 };

@@ -376,7 +376,7 @@ export function Pricing() {
               Ler as perguntas
             </a>
           </div>
-          <article className="card card--plan is-featured span-4 start-5 m-nolift">
+          <article className="card card--plan is-featured span-4 start-5">
             <svg className="ic ic-svg ic-32" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M8 2v4m8-4v4" />
               <rect width="18" height="18" x="3" y="4" rx="2" />
@@ -398,7 +398,7 @@ export function Pricing() {
               <li>Você decide se continua</li>
             </ul>
           </article>
-          <article className="card card--plan span-4 start-9 m-nolift">
+          <article className="card card--plan span-4 start-9">
             <svg className="ic ic-svg ic-32" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M3 3v16a2 2 0 0 0 2 2h16m-3-4V9m-5 8V5M8 17v-3" />
             </svg>
@@ -608,7 +608,6 @@ export function DemoRequest() {
                 autoComplete="url"
                 required
                 minLength={4}
-                pattern=".*\..*"
                 aria-describedby="f-store-err"
               />
               <p className="field__error" id="f-store-err" hidden>
@@ -736,8 +735,10 @@ export function SiteFooter() {
             </div>
           </div>
           <div className="footer__legal">
-            <span>© 2026 tone · Feita em São Paulo, 2026.</span>
-            <span>LUME, Brisa e as outras marcas nas telas desta página são fictícias.</span>
+            <span>
+              © 2026 tone · Feita em São Paulo, 2026. LUME, Brisa e as outras marcas nas telas desta página são
+              fictícias.
+            </span>
           </div>
         </div>
       </div>
