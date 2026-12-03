@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Copies of toneorg/server (npm run sync:shared), linted there with Biome. Never edited here.
     "src/tone/**",
+    // The tasteskill kit, copied unchanged into public/assets for the home page. Never edited here.
+    "public/assets/**",
   ]),
 ]);
 

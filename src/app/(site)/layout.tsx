@@ -44,7 +44,7 @@ export const viewport: Viewport = {
   themeColor: neutral.light.paper,
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" data-scroll-behavior="smooth" className={`${crimsonPro.variable} ${hostGrotesk.variable}`}>
       <body className="min-h-dvh bg-paper text-ink">

@@ -2,8 +2,8 @@
 // o catálogo bate com os ids da Loja `demo` no banco (`pnpm loja-demo --catalogo`, toneorg/tone#34).
 import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
-import { GET } from "@/app/demo/cart.js/route";
-import { POST } from "@/app/demo/cart/update.js/route";
+import { GET } from "@/app/(site)/demo/cart.js/route";
+import { POST } from "@/app/(site)/demo/cart/update.js/route";
 import {
   adicionar,
   atualizar,
