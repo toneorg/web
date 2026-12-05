@@ -8,6 +8,11 @@
 export const API_TONE = "https://tone-api.fly.dev";
 export const SLUG_DEMO = "demo";
 export const NOME_DA_LOJA = "Olmé";
+/**
+ * Onde a demonstração roda de verdade. A API só atende os domínios da Loja `demo` (heytone.app): em
+ * localhost e nas previews da Vercel ela recusa a origem (403) e o loader, como manda a regra, esconde tudo.
+ */
+export const DEMO_EM_PRODUCAO = "https://heytone.app";
 
 /** Onde a loja mora no site; o carrinho simulado fica sob `RAIZ_DA_LOJA` (`window.Shopify.routes.root`). */
 export const CAMINHO_DA_LOJA = "/demo";

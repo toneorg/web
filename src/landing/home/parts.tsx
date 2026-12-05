@@ -32,7 +32,7 @@ export function StoreBar({ where }: { where: string }) {
 export const SHADES = ["10N", "15N", "20N", "25N", "30N", "35N", "40N", "45N"];
 
 /** The product page of the invented store, with tone's button under the shade picker. */
-export function ProductPage({ picked }: { picked?: string }) {
+export function ProductPage({ picked, cue }: { picked?: string; cue?: boolean }) {
   return (
     <div className="tw-pdp">
       <p className="tw-crumb">Rosto / Base</p>
@@ -63,7 +63,7 @@ export function ProductPage({ picked }: { picked?: string }) {
         </>
       ) : (
         <>
-          <span className="tw-find">Descubra seu tom</span>
+          <span className={`tw-find${cue ? " is-cue" : ""}`}>Descubra seu tom</span>
           <span className="tw-buy">Adicionar ao carrinho</span>
         </>
       )}
@@ -119,25 +119,62 @@ export function ResultStep() {
   );
 }
 
+// #como-funciona: the three steps on the store's side, each with the piece of tone it happens in.
+export function ResearchStep() {
+  return (
+    <div className="tw-widget">
+      <div className="tw-widget__head">
+        <span>Catálogo da LUME</span>
+        <span className="tw-by">8 linhas · 64 tons</span>
+      </div>
+      <p className="tw-q">Como se escolhe uma base</p>
+      <ul className="tw-list tw-list--checks">
+        <li><b>Uma base que ela já usa</b><span>a referência mais confiável</span></li>
+        <li><b>Profundidade do tom</b><span>do mais claro ao mais escuro da linha</span></li>
+        <li><b>Subtom</b><span>quente, neutro ou frio</span></li>
+        <li><b>Cobertura e acabamento</b><span>para desempatar</span></li>
+      </ul>
+    </div>
+  );
+}
+
+export function ApproveStep() {
+  return (
+    <div className="tw-widget">
+      <div className="tw-widget__head">
+        <span>Tela para a Base Segunda Pele</span>
+        <span className="tw-chip tw-chip--muted">Rascunho</span>
+      </div>
+      <ol className="tw-flow">
+        <li><i>1</i>Qual base você já usa?</li>
+        <li><i>2</i>Em qual tom?</li>
+        <li><i>3</i>Como ela fica em você?</li>
+        <li><i>4</i>Seu tom na Segunda Pele, com o porquê</li>
+      </ol>
+      <span className="tw-buy">Aprovar e publicar</span>
+    </div>
+  );
+}
+
 export const STEPS = [
   {
-    title: "Ela diz qual base já usa",
-    body: "O botão “Descubra seu tom” pergunta a base de que ela gosta, de qualquer marca. Quem não usa base responde perguntas em palavras.",
-    label: "A janela da tone pergunta qual base ela usa; ela digita Brisa Ma e escolhe Brisa Matte 220",
-    visual: <AnchorStep />,
-    where: "LUME · Descubra seu tom",
+    title: "A tone lê o catálogo e estuda cada produto",
+    body: "Importa os seus produtos e pesquisa como um especialista escolhe cada um: no caso da base, a referência, a profundidade e o subtom.",
+    label: "O catálogo da LUME importado e o que importa para escolher uma base",
+    visual: <ResearchStep />,
+    where: "tone · Preparação da LUME",
   },
   {
-    title: "A tone indica o tom da linha",
-    body: "O tom mais próximo, com o porquê em uma frase e até duas alternativas. Se nenhum tom serve, a tone diz isso.",
-    label: "O resultado: 25N com confiança alta, o porquê e 20N como alternativa",
-    visual: <ResultStep />,
-    where: "LUME · Descubra seu tom",
+    title: "Monta a tela do produto e você aprova",
+    body: "As perguntas certas, na ordem certa, com a cara da sua loja. Nada entra no ar sem a sua aprovação.",
+    label: "O rascunho da tela da Base Segunda Pele, com as quatro etapas e o botão Aprovar e publicar",
+    visual: <ApproveStep />,
+    where: "tone · Aparência e perguntas",
   },
   {
-    title: "Ela compra no tom certo",
-    body: "O tom vai para o carrinho sem ela sair da página. Nas outras bases da loja, o tom dela já aparece.",
-    label: "A página da Base Segunda Pele com 25N no carrinho e o tom dela na Base Sérum",
+    title: "Entra no ar na sua loja, com grupo de controle",
+    body: "O botão aparece na página do produto. Uma parte dos visitantes não o vê, para a tone mostrar o que mudou.",
+    label: "A página da Base Segunda Pele com a tone no ar e 25N no carrinho",
     visual: <ProductPage picked="25N" />,
     where: "LUME · Base Segunda Pele",
   },

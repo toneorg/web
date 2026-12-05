@@ -13,36 +13,60 @@ Regras:
 
 ---
 
-Desde 03/12/2026 a página é desenhada com o kit do tasteskill (uma seção por tela, desenhos da loja, do Widget e do painel em HTML). A ordem e as palavras abaixo são as da página; mude aqui e em `src/app/(home)/page.tsx` juntos.
+Desde 05/12/2026 a home vende a tone como **recomendação de produto na página da loja**: cada decisão de compra ganha uma tela própria. Hoje a tone vende a de base; perfume e carregador aparecem como as próximas categorias e dizem isso (a regra do produto continua: só base). A página responde, nesta ordem, o que um lojista pergunta: o que a cliente vive, qual a dúvida, o que a tone põe na página, como chega à loja, como fica em outros produtos, o que a loja ganha, quanto custa e como começa.
 
-**Título da aba:** tone: recomendação de tom de base para lojas online de maquiagem
-**Descrição:** A tone indica o tom certo de base na página do produto da sua loja, a partir da base que a cliente já usa, e mede o resultado contra um grupo de controle.
+A página é desenhada com o kit do tasteskill (uma seção por tela, desenhos da loja, do Widget e do painel em HTML). A ordem e as palavras abaixo são as da página; mude aqui e em `src/landing/home` juntos.
+
+**Título da aba:** tone: recomendação de produto na página da sua loja, a começar pelo tom de base
+**Descrição:** A cliente conta o que já usa e do que gosta, e a tone indica o produto certo na página do produto, com o porquê. Hoje, o tom de base, medido contra um grupo de controle.
 
 ### Navegação
-tone · Produto · Painel · Preço · Perguntas · **Agende uma demo**
+tone · Produto · Exemplos · Ganhos · Preço · Perguntas · **Agende uma demo**
 
 ### Abertura
-- Título: **Recomendação de tom de base para lojas online**
-- Texto: A cliente diz qual base já usa, de qualquer marca, e a tone indica o tom da sua na página do produto. Piloto de 30 dias sem custo.
+- Título: **Recomendação de produto na página da sua loja**
+- Texto: A cliente conta o que já usa e do que gosta, e a tone indica o produto certo para ela, com o porquê. Começa pelo tom de base, com piloto de 30 dias sem custo.
 - Botões: **Agende uma demo** · Experimente numa loja (`/demo`)
 - Linha: Na Shopify ou em qualquer plataforma. Sem foto e sem câmera.
-- Desenho (loja fictícia): a página da Base Segunda Pele na LUME, "Escolha o tom" (10N a 45N), **Descubra seu tom** e Adicionar ao carrinho; ao lado, o cartão **Seu tom nesta base: 25N** · Confiança alta, cujas linhas chegam uma a uma: Mais perto da sua Brisa Matte 220 · Mesmo subtom: neutro · 25N no carrinho.
+- Desenho animado (loja fictícia LUME), em quatro passos que se repetem, com botão de pausa e cada passo clicável: 1 Botão (Ela toca em Descubra seu tom) · 2 Pergunta (Diz a base que já usa) · 3 Resposta (Recebe o tom, com o porquê) · 4 Carrinho (Compra no tom certo).
+
+### O problema (`#problema`, o título em letra que se move)
+- Título: **Na dúvida sobre o tom da base, ela não compra**
+- Texto: Numa pesquisa no Reino Unido, 81% disseram que base é a maquiagem mais difícil de comprar online, e 40% já jogaram fora maquiagem na cor errada.¹ No Brasil, o piloto mede na sua loja.
+- Nota: ¹ Pesquisa da WUNDER2, Reino Unido, 2021. São números de fora do Brasil.
+- Desenho, a mesma compra lado a lado. **Sem a tone:** Qual desses oito tons é o meu? · Compara fotos em outra aba · Leva dois tons, ou nenhum · ✕ Troca, ou fecha a página. **Com a tone:** Qual base você já usa? Brisa Matte 220 · Seu tom nesta base: 25N · Confiança alta, mesmo subtom · ✓ 25N no carrinho.
+
+### O que é (`#produto`)
+- Título: **O que a tone coloca na página do produto**
+- Texto: Três peças, na sua loja e com a cara dela. A cliente não sai da página nem cria conta.
+- 1 **Um botão na página do produto.** Ao lado da escolha de tom, com as cores e a fonte da sua loja. Se algo falhar, ele some e a loja segue igual.
+- 2 **Perguntas a partir do que ela já usa.** Ela diz uma base de qualquer marca que conhece. Quem não usa base responde perguntas em palavras.
+- 3 **A resposta, com o porquê.** O tom da sua linha, o motivo em uma frase e o botão de comprar. Se nenhum tom serve, a tone diz isso.
+- Desenho: a página da Base Segunda Pele com as três peças numeradas; apontar um item acende a peça.
 
 ### Como funciona (`#como-funciona`, os passos ficam presos enquanto a página rola)
-- Título: **Da base que ela usa ao tom no carrinho**
-1. **Ela diz qual base já usa.** O botão "Descubra seu tom" pergunta a base de que ela gosta, de qualquer marca. Quem não usa base responde perguntas em palavras. (Desenho: *Qual base você já usa e gosta?*, a busca "Brisa Ma", Brisa Matte 220, Brisa Matte 230, Brisa Sérum 220, "Não achei a minha · Não uso base".)
-2. **A tone indica o tom da linha.** O tom mais próximo, com o porquê em uma frase e até duas alternativas. Se nenhum tom serve, a tone diz isso. (Desenho: *Seu tom na Segunda Pele* **25N** · Confiança alta, o porquê e "Também pode servir: 20N".)
-3. **Ela compra no tom certo.** O tom vai para o carrinho sem ela sair da página. Nas outras bases da loja, o tom dela já aparece. (Desenho: "Seu tom nesta base: 25N", "25N no carrinho", "Também na Base Sérum: 25N".)
+- Título: **Do seu catálogo à tela no ar**
+1. **A tone lê o catálogo e estuda a escolha.** Importa os seus produtos e pesquisa como um especialista escolhe cada um: no caso da base, a referência, a profundidade e o subtom.
+2. **Monta a tela e você aprova.** As perguntas certas, na ordem certa, com a cara da sua loja. Nada entra no ar sem a sua aprovação.
+3. **Entra no ar, medida contra um grupo de controle.** O botão aparece na página do produto. Uma parte dos visitantes não o vê, para a tone mostrar o que mudou.
+
+### Exemplos (`#exemplos`, abas que só trocam no clique)
+- Título: **Uma tela própria para cada decisão de compra**
+- Texto: Base, perfume e acessório pedem perguntas diferentes. Experimente as três: hoje a tone vende a de base.
+- **Base** (Disponível hoje): O tom de base pela base que ela já usa. Demo: a base que ela usa (Brisa Matte, Aurora Cobertura, Sol Sérum), o tom dela, como fica (Clara, Na medida, Escura) e o tom da Segunda Pele com o porquê, a confiança e a posição na linha, sem cor. Nos extremos da linha, confiança baixa e o aviso.
+- **Perfume** (Próxima categoria): O perfume pelas notas de que ela gosta. Demo da Casa Nota: famílias de notas e intensidade, o perfume indicado, o perfil por família e as notas.
+- **Carregador** (Próxima categoria): A compatibilidade antes da compra. Demo da Ponto Fio: o notebook dela, o veredito (compatível, carrega devagar, não serve), conector, protocolo e potência, e o que serve.
+
+### Ganhos (`#ganhos`)
+- Título: **O que a sua loja ganha.** Cada ganho, medido na sua loja.
+- **Vende mais, e você vê quanto.** Conversão e receita por visitante de quem vê a tone, contra um grupo de controle.
+- **Menos compra no tom errado.** Ela leva o tom indicado, e uma pergunta depois da compra confirma se acertou.
+- **Sabe o que as clientes procuram.** As bases que elas citam e os tons pedidos sem estoque, linha por linha.
 
 ### O que a loja vê (`#painel`)
 - Título: **No painel, o que acontece com cada tom**
 - Texto: Os tons mais recomendados por linha, os pedidos de tons sem estoque e as marcas de onde vêm as suas clientes. Tudo agregado: o painel mostra padrões, nunca quem é ela. · Ver como a tone mede
 - Desenho: o painel da LUME em "Tons e âncoras": a lista das linhas (tom mais recomendado, âncora mais citada, estoque) e, aberta, a Base Segunda Pele com as barras dos tons mais recomendados (relativas, sem números), "Pedido sem estoque" no 30N e as bases que as clientes citam.
-
-### O problema (`#problema`, o título em letra que se move)
-- Título: **Base é difícil de comprar online**
-- Texto: Numa pesquisa no Reino Unido, 81% disseram que base é a maquiagem mais difícil de comprar online, e 40% já jogaram fora maquiagem na cor errada.¹ No Brasil, ninguém mediu ainda: o piloto mede na sua loja.
-- Nota: ¹ Pesquisa da WUNDER2, Reino Unido, 2021. São números de fora do Brasil. (`toneorg/tone`, `docs/pesquisa/concorrentes.md`)
 
 ### Medição (`#medicao`)
 - Título: **Resultado na sua loja, medido contra um grupo de controle**
@@ -80,5 +104,5 @@ tone · Produto · Painel · Preço · Perguntas · **Agende uma demo**
 - Falha: Não deu para enviar agora. Tente de novo em instantes ou escreva para {e-mail de contato}.
 
 ### Fechamento e rodapé
-- **Veja a tone com as bases da sua loja** · Depois da demo, o piloto de 30 dias sem custo. · [Agende uma demo] · a palavra "tone" grande.
-- tone · O tom certo de base, na página do produto. · Produto, Preço e Perguntas com os links da página, Loja de demonstração, Privacidade · © 2026 tone · Feita em São Paulo, 2026. · LUME, Brisa e as outras marcas nas telas desta página são fictícias.
+- **Menos dúvida na hora de comprar na sua loja** · Comece pela base: depois da demo, o piloto de 30 dias sem custo. · [Agende uma demo] · a palavra "tone" grande.
+- tone · A recomendação certa, na página do produto. · Produto, Preço e Perguntas com os links da página, Loja de demonstração, Privacidade · © 2026 tone · Feita em São Paulo, 2026. · LUME, Casa Nota, Ponto Fio e as outras marcas, produtos e aparelhos nas telas desta página são fictícios.

@@ -4,7 +4,8 @@
 import type { CSSProperties } from "react";
 import { ToneWordmark } from "@/components/tone-logo";
 import { PLATFORMS, TRAFFIC } from "@/lib/leads";
-import { screens, Arrow, StoreBar, ProductPage, STEPS, LINES, TOP_SHADES, ANCHORS, FAQ, PLATFORM_HUB, FAILED } from "./parts";
+import { screens, Arrow, StoreBar, STEPS, LINES, TOP_SHADES, ANCHORS, FAQ, PLATFORM_HUB, FAILED } from "./parts";
+import { Anatomy, HeroFlow, UseCaseTabs } from "./flow";
 
 /** The bar: the words left, the name in the middle, the main action right; a menu sheet below 1024. */
 export function SiteHeader() {
@@ -21,13 +22,18 @@ export function SiteHeader() {
         </a>
         <nav className="nav__links" aria-label="Principal">
           <div className="nav__item">
-            <a className="nav__link" href="#como-funciona">
+            <a className="nav__link" href="#produto">
               Produto
             </a>
           </div>
           <div className="nav__item">
-            <a className="nav__link" href="#painel">
-              Painel
+            <a className="nav__link" href="#exemplos">
+              Exemplos
+            </a>
+          </div>
+          <div className="nav__item">
+            <a className="nav__link" href="#ganhos">
+              Ganhos
             </a>
           </div>
           <div className="nav__item">
@@ -63,10 +69,10 @@ export function Hero() {
       <div className="wrap">
         <div className="hero-text grid hero__grid">
           <div className="hero__text span-5">
-            <h1 id="hero-h">Recomendação de tom de base para lojas online</h1>
+            <h1 id="hero-h">Recomendação de produto na página da sua loja</h1>
             <p className="hero__lead">
-              A cliente diz qual base já usa, de qualquer marca, e a tone indica o tom da sua na página do produto.
-              Piloto de 30 dias sem custo.
+              A cliente conta o que já usa e do que gosta, e a tone indica o produto certo para ela, com o porquê.
+              Começa pelo tom de base, com piloto de 30 dias sem custo.
             </p>
             <div className="btn-row">
               <a className="btn btn--primary" href="#demo">
@@ -79,42 +85,123 @@ export function Hero() {
             </div>
             <p className="hero__proof">Na Shopify ou em qualquer plataforma. Sem foto e sem câmera.</p>
           </div>
-          <div
-            className="hero__art span-6 start-7"
-            role="img"
-            aria-label="A página de uma base numa loja, com o botão Descubra seu tom, e a resposta da tone: seu tom nesta base é 25N, com confiança alta"
-          >
-            <div className="ly-piece ly-piece--main ui tw-win" aria-hidden="true">
-              <StoreBar where="LUME · Base Segunda Pele" />
-              <ProductPage />
-            </div>
-            <div className="ly-piece ly-piece--note ui tw-note" aria-hidden="true" data-ly-steps="700">
-              <div className="tw-note__row">
-                <b>Seu tom nesta base: 25N</b>
-                <span className="tw-chip" data-step data-step-at="4">
-                  Confiança alta
-                </span>
-              </div>
-              <p className="tw-note__line" data-step>
-                <i>✓</i>
-                <span>
-                  Mais perto da sua <b>Brisa Matte 220</b>
-                </span>
-              </p>
-              <p className="tw-note__line" data-step>
-                <i>✓</i>
-                <span>
-                  Mesmo subtom: <b>neutro</b>
-                </span>
-              </p>
-              <p className="tw-note__line" data-step>
-                <i>✓</i>
-                <span>
-                  <b>25N</b> no carrinho
-                </span>
-              </p>
-            </div>
+          <div className="hero__art span-6 start-7 hf-art">
+            <HeroFlow />
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** O que é (#produto): the three parts tone puts on the product page; pointing at one lights it in the drawing. */
+export function ProductParts() {
+  return (
+    <section className="section" id="produto" aria-labelledby="produto-h">
+      <div className="wrap">
+        <Anatomy
+          head={
+            <>
+              <h2 id="produto-h">O que a tone coloca na página do produto</h2>
+              <p className="t-lead">Três peças, na sua loja e com a cara dela. A cliente não sai da página nem cria conta.</p>
+            </>
+          }
+        />
+      </div>
+    </section>
+  );
+}
+
+/** Exemplos (tabs-tour): one screen for each buying decision, click only. Base is sold today. */
+export function Examples() {
+  return (
+    <section className="section" id="exemplos" aria-labelledby="exemplos-h">
+      <div className="wrap">
+        <div className="grid grid--top section-head--grid">
+          <h2 id="exemplos-h" className="span-5">
+            Uma tela própria para cada decisão de compra
+          </h2>
+          <p className="span-6 start-7 t-lead">
+            Base, perfume e acessório pedem perguntas diferentes. Experimente as três: hoje a tone vende a de base.
+          </p>
+        </div>
+        <UseCaseTabs />
+      </div>
+    </section>
+  );
+}
+
+/** Ganhos: three open cards, each with what the store sees on the lit ground. No figure: the pilot measures. */
+export function Gains() {
+  return (
+    <section className="section" id="ganhos" aria-labelledby="ganhos-h">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 id="ganhos-h">
+            O que a sua loja ganha. <span className="muted">Cada ganho, medido na sua loja.</span>
+          </h2>
+        </div>
+        <div className="grid setup-cards">
+          <article className="card card--row card--open m-nolift">
+            <h3>Mais vendas na loja, e você vê quanto</h3>
+            <p>Conversão e receita por visitante de quem vê a tone, contra um grupo de controle.</p>
+            <div className="panel">
+              <div className="stage stage--fade-b">
+                <div className="at-rise fit ui tw-look gain" role="img" aria-label="Receita por visitante com a tone ao lado do grupo de controle">
+                  <div className="tw-compare" aria-hidden="true">
+                    <div>
+                      <span>Grupo de controle</span>
+                      <span className="tw-compare__bar">
+                        <i style={{ width: "58%" } as CSSProperties} />
+                      </span>
+                    </div>
+                    <div>
+                      <span>Com a tone</span>
+                      <span className="tw-compare__bar is-tone">
+                        <i style={{ width: "76%" } as CSSProperties} />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article className="card card--row card--open m-nolift">
+            <h3>Menos compra no tom errado</h3>
+            <p>Ela leva o tom indicado, e uma pergunta depois da compra confirma se acertou.</p>
+            <div className="panel">
+              <div className="stage stage--fade-b">
+                <div className="at-rise fit ui tw-look gain" role="img" aria-label="A pergunta depois da compra: o 25N ficou certo em você?">
+                  <div className="gain__ask" aria-hidden="true">
+                    <p>O 25N ficou certo em você?</p>
+                    <span className="tw-look__button is-on">Sim, ficou certo</span>
+                    <span className="tw-look__button">Ficou claro ou escuro</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article className="card card--row card--open m-nolift">
+            <h3>As bases que as clientes procuram</h3>
+            <p>As bases que elas citam e os tons pedidos sem estoque, linha por linha.</p>
+            <div className="panel">
+              <div className="stage stage--fade-b">
+                <div className="at-rise fit ui tw-look gain" role="img" aria-label="No painel: as bases que as clientes citam e o 30N pedido sem estoque">
+                  <div className="gain__seen" aria-hidden="true">
+                    <p className="tw-line__sub">Bases que as clientes citam</p>
+                    <ul className="tw-anchors">
+                      {ANCHORS.slice(0, 3).map((anchor) => (
+                        <li key={anchor}>{anchor}</li>
+                      ))}
+                    </ul>
+                    <p className="gain__flag">
+                      <b>30N</b> <span className="tw-flag">Pedido sem estoque</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -133,7 +220,7 @@ export function HowItWorks() {
     >
       <div className="wrap mo-pc__grid">
         <div className="mo-pc__text">
-          <h2 id="como-h">Da base que ela usa ao tom no carrinho</h2>
+          <h2 id="como-h">Do seu catálogo ao botão na página do produto</h2>
           <ol className="mo-pc__steps">
             {STEPS.map((step) => (
               <li key={step.title} className="mo-pc__step">
@@ -270,25 +357,50 @@ export function PanelSection() {
   );
 }
 
-/** Problema (liquid-type): the one statement, set large; the two sourced numbers, said to be foreign. */
+/** Problema (liquid-type): the statement set large, the sourced numbers, and the same purchase without and with tone. */
 export function Problem() {
   return (
     <section className="section statement" id="problema" aria-labelledby="problema-h">
       <div className="wrap">
         <div data-moment="liquid-type">
           <h2 id="problema-h" className="mo-lt__type">
-            Base é difícil de comprar online
+            Na dúvida sobre o tom da base, ela não compra
           </h2>
         </div>
         <div className="grid grid--top statement__foot">
-          <p className="span-6 t-lead">
-            Numa pesquisa no Reino Unido, 81% disseram que base é a maquiagem mais difícil de comprar online, e 40%
-            já jogaram fora maquiagem na cor errada.<sup>1</sup> No Brasil, ninguém mediu ainda: o piloto mede na
-            sua loja.
-          </p>
-          <p className="span-6 start-7 t-small">
-            <sup>1</sup> Pesquisa da WUNDER2, Reino Unido, 2021. São números de fora do Brasil.
-          </p>
+          <div className="span-5 stack-4">
+            <p className="t-lead">
+              Numa pesquisa no Reino Unido, 81% disseram que base é a maquiagem mais difícil de comprar online, e 40%
+              já jogaram fora maquiagem na cor errada.<sup>1</sup> No Brasil, o piloto mede na sua loja.
+            </p>
+            <p className="t-small">
+              <sup>1</sup> Pesquisa da WUNDER2, Reino Unido, 2021. São números de fora do Brasil.
+            </p>
+          </div>
+          <div className="span-6 start-7 ui versus" role="img" aria-label="A mesma compra sem a tone, que termina em dúvida ou troca, e com a tone, que termina com 25N no carrinho">
+            <div className="versus__card" aria-hidden="true">
+              <p className="versus__head">Sem a tone</p>
+              <ol className="versus__steps">
+                <li>Qual desses oito tons é o meu?</li>
+                <li>Compara fotos em outra aba</li>
+                <li>Leva dois tons, ou nenhum</li>
+                <li className="is-end is-bad">
+                  <i>✕</i>Troca, ou fecha a página
+                </li>
+              </ol>
+            </div>
+            <div className="versus__card is-tone" aria-hidden="true" data-ly-steps="650">
+              <p className="versus__head">Com a tone</p>
+              <ol className="versus__steps">
+                <li data-step>Qual base você já usa? Brisa Matte 220</li>
+                <li data-step>Seu tom nesta base: 25N</li>
+                <li data-step>Confiança alta, mesmo subtom</li>
+                <li className="is-end is-good" data-step>
+                  <i>✓</i>25N no carrinho
+                </li>
+              </ol>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -672,8 +784,8 @@ export function SiteFooter() {
         <div className="closing__cta close--word">
           <div className="section-head--split">
             <div>
-              <h2 id="close-h">Veja a tone com as bases da sua loja</h2>
-              <p className="t-lead">Depois da demo, o piloto de 30 dias sem custo.</p>
+              <h2 id="close-h">Menos dúvida na hora de comprar na sua loja</h2>
+              <p className="t-lead">Comece pela base: depois da demo, o piloto de 30 dias sem custo.</p>
             </div>
             <a className="btn btn--primary" href="#demo">
               Agende uma demo
@@ -692,13 +804,16 @@ export function SiteFooter() {
               <a className="nav__logo" href="/" aria-label="tone, início">
                 <ToneWordmark className="tone-logo" />
               </a>
-              <p className="footer__lede">O tom certo de base, na página do produto.</p>
+              <p className="footer__lede">A recomendação certa, na página do produto.</p>
             </div>
             <div className="span-2 start-7 footer__col">
               <h3>Produto</h3>
               <ul>
                 <li>
-                  <a href="#como-funciona">Como funciona</a>
+                  <a href="#exemplos">Exemplos</a>
+                </li>
+                <li>
+                  <a href="#produto">O que é</a>
                 </li>
                 <li>
                   <a href="#painel">Painel</a>
@@ -736,8 +851,8 @@ export function SiteFooter() {
           </div>
           <div className="footer__legal">
             <span>
-              © 2026 tone · Feita em São Paulo, 2026. LUME, Brisa e as outras marcas nas telas desta página são
-              fictícias.
+              © 2026 tone · Feita em São Paulo, 2026. LUME, Casa Nota, Ponto Fio e as outras marcas, produtos e
+              aparelhos nas telas desta página são fictícios.
             </span>
           </div>
         </div>
