@@ -41,7 +41,7 @@ describe("home B2B", () => {
   });
 
   it("says the stores in its drawings are invented", () => {
-    expect(text).toContain("são fictícias");
+    expect(text).toContain("são fictícios");
   });
 
   it("paints no color by hand: shades are named, never swatched", () => {

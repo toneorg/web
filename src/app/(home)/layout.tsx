@@ -11,9 +11,9 @@ import { SITE_URL } from "@/lib/site";
   Moving between the two layouts is a full page load, so the kit's scripts start fresh on every visit.
 */
 
-const TITLE = "tone: recomendação de tom de base para lojas online de maquiagem";
+const TITLE = "tone: recomendação de produto na página da sua loja, a começar pelo tom de base";
 const DESCRIPTION =
-  "A cliente diz qual base já usa e a tone indica o tom certo na página do produto, com o resultado medido contra um grupo de controle.";
+  "A cliente conta o que já usa e do que gosta, e a tone indica o produto certo na página do produto, com o porquê. Hoje, o tom de base, medido contra um grupo de controle.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL ?? "http://localhost:3000"),
